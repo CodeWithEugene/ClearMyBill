@@ -18,6 +18,7 @@
     idle=0                      stop after the intro instead of a gentle sway
     t=<seconds>                 freeze at a moment (for stills)
     size=<px>                   icon height in CSS pixels (for exports)
+    wm=<ratio>                  wordmark cap height as a share of the icon height (default 0.2)
   Geometry comes from tools/build_logo.py; don't edit the GEOMETRY block by hand.
 -->
 <style>
@@ -360,7 +361,8 @@ function poseWordmark(t) {
     el.setAttribute('rx', Math.min(HL.rx, w / 2).toFixed(1));
   });
 }
-logoEl.style.setProperty('--wm-ratio', (W.viewBox[3] / G.capHeight * 0.2).toFixed(3));
+// wm = the wordmark's cap height as a share of the icon height (navbar and footer use a larger wordmark).
+logoEl.style.setProperty('--wm-ratio', (W.viewBox[3] / G.capHeight * (parseFloat(params.get('wm') ?? '') || 0.2)).toFixed(3));
 
 // ------------------------------------------------------------------ render loop
 function resize() {

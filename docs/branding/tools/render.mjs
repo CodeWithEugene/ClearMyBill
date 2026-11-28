@@ -21,23 +21,23 @@ const jobs = [
   ['anim-lockup-light', 'lockup', 'light', 300, true],
   ['anim-lockup-dark', 'lockup', 'dark', 300, true],
   // Navbar / footer size: lighter files, sharp up to ~48px tall on 2x screens.
-  ['anim-nav-light', 'lockup', 'light', 120, true],
-  ['anim-nav-dark', 'lockup', 'dark', 120, true],
+  ['anim-nav-light', 'lockup', 'light', 120, true, '&wm=0.3'],
+  ['anim-nav-dark', 'lockup', 'dark', 120, true, '&wm=0.3'],
   // Looping versions (hold the assembled logo, then rebuild): navbar, footer, README.
-  ['loop-nav-light', 'lockup', 'light', 120, 2.5],
-  ['loop-nav-dark', 'lockup', 'dark', 120, 2.5],
+  ['loop-nav-light', 'lockup', 'light', 120, 2.5, '&wm=0.3'],
+  ['loop-nav-dark', 'lockup', 'dark', 120, 2.5, '&wm=0.3'],
   ['loop-lockup-light', 'lockup', 'light', 300, 2.5],
   ['loop-lockup-dark', 'lockup', 'dark', 300, 2.5],
 ];
 const only = process.env.ONLY; // e.g. ONLY=loop- renders just the jobs whose name starts with it
 
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu'] });
-for (const [name, view, theme, size, animate] of jobs) {
+for (const [name, view, theme, size, animate, extra = ''] of jobs) {
   if (only && !name.startsWith(only)) continue;
   const ctx = await browser.newContext({ viewport: { width: size * 4, height: size * 1.5 }, deviceScaleFactor: 1, colorScheme: theme });
   const p = await ctx.newPage();
   p.on('pageerror', e => console.error(name, 'pageerror:', e.message));
-  await p.goto(`file://${page}?view=${view}&theme=${theme}&ui=0&idle=0&t=0&size=${size}`);
+  await p.goto(`file://${page}?view=${view}&theme=${theme}&ui=0&idle=0&t=0&size=${size}${extra}`);
   await p.waitForFunction(() => window.logo?.ready, null, { timeout: 30000 });
   await p.waitForTimeout(300);
   const el = await p.$('#logo');
