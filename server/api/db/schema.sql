@@ -78,6 +78,9 @@ create table if not exists rate_hits (
 create index if not exists rate_hits_key_at_idx on rate_hits (key, at);
 
 -- Demo hospital (fictional) for devnet.
+-- Demo hospitals (fictional), registered on devnet by server/scripts/seed-devnet.ts.
+-- pubkey = the on-chain Facility account; payout_wallet = its USDC token account.
 insert into facilities (pubkey, name, registry_ref, county, payout_wallet) values
-  ('4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw', 'Uhai Community Hospital', 'KMPDC-DEMO-0042', 'Nairobi', '4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw')
+  ('7aCMZgZKn36Q81zqT5xKNS3RL4NpjraG4qsBU62dDZmk', 'Uhai Community Hospital', 'KMPDC-DEMO-0042', 'Nairobi', 'Fzqpy4FoUTVyaRqEqwJqNrdkoUVJAWRHxiBFH4gDuwQx'),
+  ('5A4n8QafMG9F7SD2LRoWh6fqNovACrnTuRg5ffaneyWE', 'Baraka Mission Hospital', 'DEMO-KE-0002', 'Kisumu', '2DkV1fTDY7hnFDtVNJC2M9JVuPDgjrWSQHMurWsq2XA7')
 on conflict do nothing;
