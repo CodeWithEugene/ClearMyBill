@@ -5,7 +5,7 @@ Everything that runs off the user's device:
 - **`programs/clearmybill/`**: the Anchor program (Rust) that holds bill escrows on Solana. This is the source of truth for money.
 - **`api/`**: the HTTP API (TypeScript, Hono). It handles AI bill reading, hospital verification, off-chain metadata and the public developer API. **The API never holds or moves funds.**
 
-> **Status:** not scaffolded yet. This README is the spec the code will follow. Design detail: [docs/architecture/](../docs/architecture/README.md).
+> **Status:** the API is built (29 tests) and live at https://clearmybill-api.vercel.app/api, proxied by the site at `/api`. The Anchor program is in progress. Design detail: [docs/architecture/](../docs/architecture/README.md).
 
 ## Requirements
 
@@ -113,14 +113,19 @@ Rules:
 
 ## Run locally
 
-Not available until the scaffold lands. The planned commands:
+API (in-memory store unless Supabase keys are set):
+
+```bash
+cd server/api && npm install && npm test && npm run dev
+```
+
+Program:
 
 ```bash
 cd server && anchor build && anchor test
 ```
-```bash
-cd server/api && npm install && npm run dev
-```
+
+Database: run `server/api/supabase/migrations/0001_init.sql` in the Supabase SQL editor (tables, row-level security, the private `bills` bucket and a demo hospital).
 
 Copy `server/api/.env.example` to `.env` and fill in the keys from the table above.
 
