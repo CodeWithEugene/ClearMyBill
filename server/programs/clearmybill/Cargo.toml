@@ -1,0 +1,25 @@
+[package]
+name = "clearmybill"
+version = "0.1.0"
+description = "ClearMyBill: per-bill USDC escrow that only pays a registered hospital or refunds donors"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "clearmybill"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
+anchor-spl = "0.32.1"
+
+# Anchor 0.32.1 defaults to platform-tools v1.48, whose cargo can't parse edition-2024 deps.
+[package.metadata.solana]
+tools-version = "v1.57"

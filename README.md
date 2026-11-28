@@ -62,7 +62,7 @@ docs/     product, architecture, AI, security, build plan and hackathon docs
 
 | What | Where |
 |---|---|
-| Program (devnet) | `TBD`, added after the first deploy |
+| Program (devnet) | [`EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq`](https://explorer.solana.com/address/EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq?cluster=devnet) |
 | Web app | https://clearmybill.codewitheugene.top (goes live with the first client deploy) |
 | API | https://clearmybill.codewitheugene.top/api |
 | Demo video | `TBD` (under 2 minutes) |

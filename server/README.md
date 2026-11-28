@@ -5,7 +5,7 @@ Everything that runs off the user's device:
 - **`programs/clearmybill/`**: the Anchor program (Rust) that holds bill escrows on Solana. This is the source of truth for money.
 - **`api/`**: the HTTP API (TypeScript, Hono). It handles AI bill reading, hospital verification, off-chain metadata and the public developer API. **The API never holds or moves funds.**
 
-> **Status:** the API is built (29 tests) and live at https://clearmybill-api.vercel.app/api, proxied by the site at `/api`. The Anchor program is in progress. Design detail: [docs/architecture/](../docs/architecture/README.md).
+> **Status:** the API is built (29 tests) and live at https://clearmybill-api.vercel.app/api, proxied by the site at `/api`. The Anchor program is deployed on devnet at `EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq` (23 tests). Design detail: [docs/architecture/](../docs/architecture/README.md).
 
 ## Requirements
 
@@ -119,11 +119,19 @@ API (in-memory store unless `DATABASE_URL` is set):
 cd server/api && npm install && npm test && npm run dev
 ```
 
-Program:
+Program (Anchor 0.32.1, Solana CLI 4.x). The tests run in LiteSVM, so they need no devnet SOL:
 
 ```bash
-cd server && anchor build && anchor test
+cd server && npm install && anchor build && anchor test
 ```
+
+Seed devnet. It's idempotent: `Config` with Circle devnet USDC, plus two demo facilities, whose keypairs go to the git-ignored `scripts/.keys/`.
+
+```bash
+cd server && npm run seed
+```
+
+The IDL and TypeScript types for clients are in [`idl/`](idl/). After a program change, refresh them with `cp target/idl/clearmybill.json target/types/clearmybill.ts idl/`.
 
 Database: run `psql "$DATABASE_URL" -f server/api/db/schema.sql` once (tables and a demo hospital; safe to re-run).
 
