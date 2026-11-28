@@ -1,4 +1,4 @@
-import type { BillReading } from "./domain/checks";
+import type { BillReading } from "./domain/checks.js";
 
 /** The API's outside world. Real adapters live in src/adapters; tests pass fakes. */
 

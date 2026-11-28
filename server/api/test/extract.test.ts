@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { READING, billPhoto, setup, wallet } from "./helpers";
+import { READING, billPhoto, setup, wallet } from "./helpers.js";
 
 describe("POST /api/bills/extract", () => {
   it("refuses a request without a wallet signature", async () => {

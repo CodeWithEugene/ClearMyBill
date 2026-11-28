@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { BillReading } from "../domain/checks";
-import type { BillReader, StoryWriter } from "../ports";
+import { BillReading } from "../domain/checks.js";
+import type { BillReader, StoryWriter } from "../ports.js";
 
 // The cheapest capable model, as agreed in docs/decisions.md (D5). Set in one place.
 export const MODEL = "claude-haiku-5-5";

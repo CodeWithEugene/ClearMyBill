@@ -1,4 +1,4 @@
-import type { Bill, Facility, Store, Upload } from "../ports";
+import type { Bill, Facility, Store, Upload } from "../ports.js";
 
 /**
  * In-memory Store for tests and local development.

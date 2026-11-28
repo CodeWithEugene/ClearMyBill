@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
-import { issueNonce, walletFromHeader } from "./auth";
-import { checkBill } from "./domain/checks";
-import { invoiceHash, normaliseInvoice } from "./domain/invoice";
-import type { Bill, BillReader, RegisterSearch, Store, StoryWriter } from "./ports";
+import { issueNonce, walletFromHeader } from "./auth.js";
+import { checkBill } from "./domain/checks.js";
+import { invoiceHash, normaliseInvoice } from "./domain/invoice.js";
+import type { Bill, BillReader, RegisterSearch, Store, StoryWriter } from "./ports.js";
 
 export type Deps = {
   store: Store;

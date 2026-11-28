@@ -1,6 +1,6 @@
 import { createPublicKey, randomBytes, verify } from "node:crypto";
 import bs58 from "bs58";
-import type { Store } from "./ports";
+import type { Store } from "./ports.js";
 
 const NONCE_TTL_MS = 5 * 60_000;
 export const loginMessage = (nonce: string) => `ClearMyBill login ${nonce}`;

@@ -1,8 +1,8 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import bs58 from "bs58";
-import { createApp, type Deps } from "../src/app";
-import { memoryStore } from "../src/adapters/memory";
-import type { BillReading } from "../src/domain/checks";
+import { createApp, type Deps } from "../src/app.js";
+import { memoryStore } from "../src/adapters/memory.js";
+import type { BillReading } from "../src/domain/checks.js";
 
 export const READING: BillReading = {
   facilityName: "Uhai Community Hospital",

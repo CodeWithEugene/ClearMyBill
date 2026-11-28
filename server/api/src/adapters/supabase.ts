@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import type { Bill, Facility, Store } from "../ports";
+import type { Bill, Facility, Store } from "../ports.js";
 
 /** Production Store: Postgres tables from supabase/migrations, bill images in the private `bills` bucket. */
 export function supabaseStore(url: string, serviceKey: string): Store {

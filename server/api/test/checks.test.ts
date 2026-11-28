@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkBill, maskName, type BillReading } from "../src/domain/checks";
+import { checkBill, maskName, type BillReading } from "../src/domain/checks.js";
 
 const today = new Date("2026-11-28T09:00:00Z");
 const bill: BillReading = {

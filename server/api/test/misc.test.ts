@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { setup, wallet } from "./helpers";
+import { setup, wallet } from "./helpers.js";
 
 const post = (body: unknown, auth?: string) => ({
   method: "POST",

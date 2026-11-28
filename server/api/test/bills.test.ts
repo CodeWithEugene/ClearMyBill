@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { invoiceHash } from "../src/domain/invoice";
-import { FACILITY, billPhoto, setup, wallet } from "./helpers";
+import { invoiceHash } from "../src/domain/invoice.js";
+import { FACILITY, billPhoto, setup, wallet } from "./helpers.js";
 
 type App = ReturnType<typeof setup>["app"];
 const json = (body: unknown, auth?: string) => ({

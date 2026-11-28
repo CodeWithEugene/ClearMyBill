@@ -1,5 +1,5 @@
 import Firecrawl from "@mendable/firecrawl-js";
-import type { Evidence, RegisterSearch } from "../ports";
+import type { Evidence, RegisterSearch } from "../ports.js";
 
 // Public Kenyan health registers: the medical council's facility list, the Social Health Authority, the Ministry of Health.
 const REGISTER_DOMAINS = ["kmpdc.go.ke", "sha.go.ke", "health.go.ke"];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { invoiceHash } from "../src/domain/invoice";
+import { invoiceHash } from "../src/domain/invoice.js";
 
 // Expected values computed independently with Python:
 //   hashlib.sha256(facility_pubkey_bytes + b"UCH-2026-018442").hexdigest()

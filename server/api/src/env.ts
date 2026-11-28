@@ -1,8 +1,8 @@
-import { createApp } from "./app";
-import { claudeBillReader, claudeStoryWriter } from "./adapters/claude";
-import { firecrawlRegisters } from "./adapters/firecrawl";
-import { memoryStore } from "./adapters/memory";
-import { supabaseStore } from "./adapters/supabase";
+import { createApp } from "./app.js";
+import { claudeBillReader, claudeStoryWriter } from "./adapters/claude.js";
+import { firecrawlRegisters } from "./adapters/firecrawl.js";
+import { memoryStore } from "./adapters/memory.js";
+import { supabaseStore } from "./adapters/supabase.js";
 
 /** Builds the app from environment variables. Missing optional services degrade, never crash. */
 export function appFromEnv(env: NodeJS.ProcessEnv = process.env) {
