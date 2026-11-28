@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>S4 Give sheet</title><link rel="stylesheet" href="app.css">
+<style>
+  iframe { position: absolute; inset: 0; width: 393px; height: 852px; border: 0; }
+  .scrim { position: absolute; inset: 0; background: rgba(18, 18, 24, 0.5); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 540px; background: #fff; border-radius: 34px 34px 0 0; padding: 12px 20px 0; }
+  .grab { width: 44px; height: 5px; border-radius: 9px; background: var(--line); margin: 0 auto 14px; }
+  .hd { display: flex; justify-content: space-between; align-items: center; }
+  .hd .t { font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+  .amt { text-align: center; margin-top: 18px; font-weight: 800; font-size: 56px; letter-spacing: -0.04em; line-height: 1; }
+  .amt small { font-size: 26px; letter-spacing: -0.01em; }
+  .ksh { text-align: center; margin-top: 8px; font-size: 20px; color: var(--muted); }
+  .chips { display: flex; gap: 10px; margin-top: 20px; }
+  .chips span { flex: 1; text-align: center; padding: 10px 0; border-radius: 16px; background: var(--surface); font-weight: 700; font-size: 20px; }
+  .chips span.on { background: var(--indigo); color: #fff; }
+  .safe { margin-top: 18px; background: var(--indigo-bg); border-radius: 18px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .safe .t { font-weight: 800; font-size: 20px; line-height: 1.25; color: var(--indigo); }
+  .safe .s { font-size: 20px; line-height: 1.3; color: var(--ink); margin-top: 4px; }
+</style></head>
+<body>
+  <iframe src="s3-bill.html?confirmed" title=""></iframe>
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="hd"><span class="t">Give to this bill</span>
+      <div class="iconbtn"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#121218" stroke-width="2.4" stroke-linecap="round"/></svg></div></div>
+    <div class="amt">20 <small>USDC</small></div>
+    <div class="ksh">≈ KSh 2,580</div>
+    <div class="chips"><span>10</span><span class="on">20</span><span>50</span><span>100</span></div>
+    <div class="safe">
+      <svg width="26" height="28" viewBox="0 0 26 28" style="flex: none; margin-top: 2px"><rect x="2" y="12" width="22" height="15" rx="5" fill="#3D2BE0"/><path d="M7 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#3D2BE0" stroke-width="3"/><circle cx="13" cy="19.5" r="2.4" fill="#fff"/></svg>
+      <div><div class="t">Goes only to Uhai Community Hospital</div><div class="s">Held in escrow on Solana until the hospital is paid.</div></div>
+    </div>
+    <div class="foot" style="left: 20px; right: 20px"><div class="btn">Sign with wallet</div></div>
+  </div>
+  <div class="home"></div>
+  <script src="app.js"></script>
+</body></html>

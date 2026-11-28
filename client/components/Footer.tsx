@@ -22,8 +22,8 @@ export function Footer() {
   return (
     <footer className="band relative mt-0" style={MASK}>
       <div className="wrap pb-8" style={{ paddingTop: `calc(${H} + 40px)` }}>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
-          <div className="grid content-start gap-5">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 text-center lg:grid-cols-[1.3fr_repeat(4,1fr)] lg:text-left">
+          <div className="col-span-2 grid content-start justify-items-center gap-5 lg:col-span-1 lg:justify-items-start">
             <Logo height={64} variant="dark" />
             <p className="max-w-[34ch] text-[#E3E1FF]">{SITE.tagline}</p>
             <p className="text-sm text-[#C9C5FF]">Built in Nairobi for the Dev3pack Global Hackathon 2026.</p>

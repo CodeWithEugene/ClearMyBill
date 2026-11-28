@@ -1,0 +1,11 @@
+{
+  "name": "clearmybill-hero",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "screens": "node screens/capture.mjs",
+    "dev": "npx --yes hyperframes@0.9.72 preview",
+    "check": "npx --yes hyperframes@0.9.72 check",
+    "render": "npx --yes hyperframes@0.9.72 render --output renders/clearmybill-hero.mp4"
+  }
+}

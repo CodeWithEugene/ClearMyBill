@@ -1,0 +1,43 @@
+/* ClearMyBill app screens for the hero film. 393 x 852 CSS px (iPhone 15), light theme.
+   Every text size is >= 20px so it stays >= 22px after the film scales the phone by 1.12. */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../assets/fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; }
+:root {
+  --indigo: #3D2BE0; --lime: #C8F23A; --ink: #121218; --paper: #FFFFFF;
+  --surface: #F5F5F8; --line: #E6E6EE; --muted: #5B5B6B; --control: #8A8A9A;
+  --success: #15803D; --success-bg: #E7F4EB; --warning: #B45309; --warning-bg: #FDF1E3;
+  --indigo-bg: #ECEAFD;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 393px; height: 852px; overflow: hidden; }
+body { font-family: "Plus Jakarta Sans", sans-serif; font-size: 20px; font-weight: 500; color: var(--ink); background: var(--paper);
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; position: relative; letter-spacing: -0.005em; }
+.mono { font-family: "JetBrains Mono", monospace; font-weight: 500; letter-spacing: -0.02em; }
+.muted { color: var(--muted); }
+.blank [data-slot].live { visibility: hidden; }
+
+/* Status bar: 9:41, signal, wifi, battery. The Dynamic Island is drawn by the frame. */
+.sb { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 40px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+.sb .ic { display: flex; gap: 7px; align-items: center; }
+.sb svg { display: block; }
+.on-dark { color: #fff; }
+
+/* Shared pieces */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px 0; height: 60px; }
+.iconbtn { width: 44px; height: 44px; border-radius: 999px; background: var(--surface); display: grid; place-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 20px; white-space: nowrap; }
+.pill.ok { background: var(--success-bg); color: var(--success); }
+.pill.wait { background: var(--warning-bg); color: var(--warning); }
+.pill.step { background: var(--surface); color: var(--ink); }
+.btn { height: 62px; border-radius: 20px; background: var(--indigo); color: #fff; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn.ghost { background: var(--surface); color: var(--ink); }
+.foot { position: absolute; left: 20px; right: 20px; bottom: 34px; }
+.home { position: absolute; left: 50%; bottom: 9px; width: 139px; height: 5px; border-radius: 99px; background: var(--ink); translate: -50% 0; }
+.home.light { background: #fff; }
+.brandbar { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.brandbar img { width: 34px; height: 34px; }
+.bar { height: 14px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 99px; background: var(--lime); }
+.av { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; font-weight: 800; font-size: 20px; flex: none; }
+.h1 { font-weight: 800; font-size: 30px; letter-spacing: -0.03em; line-height: 1.15; }
+.card { background: var(--surface); border-radius: 24px; }

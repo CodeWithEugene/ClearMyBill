@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>S5 Hospital console</title><link rel="stylesheet" href="app.css">
+<style>
+  .band { background: var(--indigo); color: #fff; padding-bottom: 22px; }
+  .band .appbar { display: flex; align-items: center; justify-content: space-between; padding: 4px 20px 0; height: 54px; }
+  .band .brandbar img { background: #fff; border-radius: 10px; padding: 2px; }
+  .band .role { font-weight: 700; font-size: 20px; background: rgba(255,255,255,0.14); padding: 6px 14px; border-radius: 999px; }
+  .band h1 { padding: 14px 20px 0; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; line-height: 1.1; }
+  .band .reg { padding: 8px 20px 0; font-size: 20px; color: #DCD9FF; display: flex; align-items: center; gap: 8px; }
+  .tabs { display: flex; gap: 6px; margin: 18px 16px 0; background: var(--surface); padding: 5px; border-radius: 18px; }
+  .tabs span { flex: 1; text-align: center; padding: 9px 0; border-radius: 14px; font-weight: 700; font-size: 20px; color: var(--muted); }
+  .tabs span.on { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .bill { margin: 16px 16px 0; border: 1.5px solid var(--line); border-radius: 24px; padding: 18px; }
+  .bill .r1 { display: flex; justify-content: space-between; align-items: flex-start; }
+  .bill .inv { font-weight: 800; font-size: 21px; letter-spacing: -0.01em; }
+  .bill .who { font-size: 20px; color: var(--muted); margin-top: 2px; }
+  .bill .l { margin-top: 18px; font-size: 20px; color: var(--muted); }
+  .bill .amt { font-weight: 800; font-size: 38px; letter-spacing: -0.04em; line-height: 1.1; }
+  .bill .amt small { font-size: 22px; letter-spacing: -0.01em; }
+  .bill .sub { font-size: 20px; color: var(--muted); margin-top: 4px; }
+  .bill .bar { margin-top: 14px; }
+  .bill .btn { margin-top: 18px; }
+  .to { margin: 14px 20px 0; font-size: 20px; color: var(--muted); line-height: 1.35; }
+  .to .mono { color: var(--ink); font-size: 20px; }
+</style></head>
+<body>
+  <div class="band">
+    <div class="sb on-dark"></div>
+    <div class="appbar"><div class="brandbar"><img src="../assets/clearmybill-mark.svg" alt="">ClearMyBill</div><span class="role">Hospital</span></div>
+    <h1>Uhai Community<br>Hospital</h1>
+    <div class="reg"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M11 1l2.6 2 3.2-.3.9 3.1 2.8 1.6-1 3 1 3.1-2.8 1.5-.9 3.2-3.2-.3L11 21l-2.6-2-3.2.3-.9-3.2-2.8-1.5 1-3.1-1-3 2.8-1.6.9-3.1 3.2.3z" fill="#fff"/><path d="M7 11.2l2.7 2.7L15 8.6" fill="none" stroke="#3D2BE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified · KMPDC-DEMO-0042</div>
+  </div>
+  <div class="tabs"><span>To confirm</span><span class="on">Active · 1</span><span>History</span></div>
+  <div class="bill">
+    <div class="inv">Invoice UCH-2026-018442</div><div class="who">J*** K*** · 26 Nov 2026</div>
+    <div class="r1" style="margin-top: 14px; align-items: center"><div class="l" style="margin: 0">Vault balance</div><span class="pill ok" style="padding: 4px 12px">✓ Confirmed</span></div>
+    <div class="amt">2,964.73 <small>USDC</small></div>
+    <div class="sub">≈ KSh 382,450 · 42 donors</div>
+    <div class="bar"><i style="width: 100%"></i></div>
+    <div class="btn" data-slot="s5-release">Release funds</div>
+  </div>
+  <div class="to">Pays only your verified wallet<br><span class="mono">7Hq2…Uch4</span></div>
+  <div class="home"></div>
+  <script src="app.js"></script>
+</body></html>

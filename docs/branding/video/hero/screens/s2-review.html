@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>S2 Review</title><link rel="stylesheet" href="app.css">
+<style>
+  .head { padding: 8px 20px 0; }
+  .head p { margin-top: 6px; color: var(--muted); font-size: 20px; }
+  .fields { margin: 16px 16px 0; padding: 4px 18px; }
+  .f { display: flex; justify-content: space-between; align-items: flex-start; position: relative; padding: 11px 0; border-bottom: 1.5px solid var(--line); }
+  .f:last-child { border-bottom: 0; }
+  .f .l { font-size: 20px; color: var(--muted); line-height: 1.2; }
+  .f .v { font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  .f .v.big { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+  .conf { position: absolute; right: 0; top: 11px; font-size: 20px; font-weight: 700; color: var(--success); display: flex; align-items: center; gap: 4px; }
+  .items { margin: 14px 20px 0; }
+  .items .hd { display: flex; justify-content: space-between; font-weight: 800; font-size: 20px; }
+  .items .hd span:last-child { color: var(--indigo); font-weight: 700; }
+  .it { display: flex; justify-content: space-between; padding: 6px 0; font-size: 20px; }
+  .it b { font-weight: 700; }
+  .it em { font-style: normal; color: var(--success); font-weight: 700; margin-left: 10px; }
+  .flags { margin: 10px 16px 0; background: var(--success-bg); border-radius: 18px; padding: 11px 16px; display: flex; gap: 12px; align-items: center; }
+  .flags .t { font-weight: 800; font-size: 20px; color: var(--success); }
+  .flags .s { font-size: 20px; color: var(--ink); }
+</style></head>
+<body>
+  <div class="sb"></div>
+  <div class="top">
+    <div class="iconbtn"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="#121218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="pill step">4 of 7</div>
+  </div>
+  <div class="head">
+    <div class="h1">Here's what we read</div>
+    <p>Check each line. Tap to fix it.</p>
+  </div>
+  <div class="card fields">
+    <div class="f" data-slot="s2-r1"><div><div class="l">Hospital</div><div class="v">Uhai Community Hospital</div></div><div class="conf">✓ 99%</div></div>
+    <div class="f" data-slot="s2-r2"><div><div class="l">Invoice no.</div><div class="v">UCH-2026-018442</div></div><div class="conf">✓ 98%</div></div>
+    <div class="f" data-slot="s2-r3"><div><div class="l">Date</div><div class="v">26 Nov 2026</div></div><div class="conf">✓ 99%</div></div>
+    <div class="f" data-slot="s2-r4"><div><div class="l">Total</div><div class="v big">KSh 382,450</div></div><div class="conf">✓ 99%</div></div>
+  </div>
+  <div class="items" data-slot="s2-r5">
+    <div class="hd"><span>Line items</span><span>All 5</span></div>
+    <div class="it"><span>Theatre &amp; surgery</span><span><b>168,500</b><em>97%</em></span></div>
+    <div class="it"><span>Ward, 5 nights</span><span><b>96,000</b><em>99%</em></span></div>
+    <div class="it"><span>Pharmacy</span><span><b>61,250</b><em>96%</em></span></div>
+  </div>
+  <div class="flags" data-slot="s2-r6">
+    <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#15803D"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="t">No red flags</div><div class="s">Lines add up to the total</div></div>
+  </div>
+  <div class="foot"><div class="btn">Looks right</div></div>
+  <div class="home"></div>
+  <script src="app.js"></script>
+</body></html>
