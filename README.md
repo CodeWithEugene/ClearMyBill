@@ -7,7 +7,7 @@
 
 **Fundraise for a hospital bill. Every shilling goes straight to the hospital.**
 
-[![CI](https://github.com/CodeWithEugene/ClearMyBill/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeWithEugene/ClearMyBill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Solana devnet](https://img.shields.io/badge/Solana-devnet-3D2BE0.svg)](https://explorer.solana.com/address/EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq?cluster=devnet) [![Anchor 0.32.1](https://img.shields.io/badge/Anchor-0.32.1-3D2BE0.svg)](server/programs/clearmybill) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ClearMyBill is an open-source web app on Solana. A family photographs a hospital bill, and Claude reads it and checks it. Anyone, in Kenya or abroad, can then chip in USDC. The money sits in an on-chain escrow that **can only pay that hospital's verified wallet**. If the hospital never confirms the bill, every donor gets a refund.
 
@@ -94,7 +94,13 @@ See [server/README.md](server/README.md#run-locally) and [client/README.md](clie
 
 ## Running the tests
 
-Run each line from the repo root. CI runs all three, plus lint, type checks and the client build, on every push and pull request ([workflow](.github/workflows/ci.yml)).
+One command runs every check (API tests and types; client lint, types, tests and build; program build and tests):
+
+```bash
+scripts/check.sh
+```
+
+Or one part at a time, from the repo root:
 
 ```bash
 cd server/api && npm ci && npm test                    # API (Vitest, Claude/Firecrawl/RPC stubbed)
