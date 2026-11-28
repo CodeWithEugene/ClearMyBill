@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "0800611a-4ebf-4acd-a40e-09979392d092",
-  "currentRevision": null,
+  "currentRevision": "b74eb49b-f224-4bcd-8791-d64a0bc4ee33",
   "pendingChanges": false,
   "files": {
     "assets/chat.png": {
@@ -73,11 +73,27 @@
       "content": "/Users/eugenius/.cache/hyperframes/history/0800611a-4ebf-4acd-a40e-09979392d092/blobs/cb/cb9713b0a7eb9bd0dc2aa6d20b66ca7407f5adeeb06b016b33a40faa1d06dc83"
     },
     "assets/vo-mix.m4a": {
-      "hash": "225749d3b561db28989e763074399ec58e96b5261274e89f3e4c0cd6d5890acc",
-      "content": "/Users/eugenius/.cache/hyperframes/history/0800611a-4ebf-4acd-a40e-09979392d092/blobs/22/225749d3b561db28989e763074399ec58e96b5261274e89f3e4c0cd6d5890acc"
+      "hash": "32098dd252fec61c451d04d3e50e8f86c328a0b4c9dfa60809245f189e8cfdbb",
+      "content": "/Users/eugenius/.cache/hyperframes/history/0800611a-4ebf-4acd-a40e-09979392d092/blobs/32/32098dd252fec61c451d04d3e50e8f86c328a0b4c9dfa60809245f189e8cfdbb"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "b74eb49b-f224-4bcd-8791-d64a0bc4ee33": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795866600680,
+      "endedAt": 1795866600682,
+      "files": {
+        "assets/vo-mix.m4a": {
+          "before": "/Users/eugenius/.cache/hyperframes/history/0800611a-4ebf-4acd-a40e-09979392d092/blobs/22/225749d3b561db28989e763074399ec58e96b5261274e89f3e4c0cd6d5890acc",
+          "after": "/Users/eugenius/.cache/hyperframes/history/0800611a-4ebf-4acd-a40e-09979392d092/blobs/32/32098dd252fec61c451d04d3e50e8f86c328a0b4c9dfa60809245f189e8cfdbb"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -90,13 +106,15 @@
   },
   "renders": {
     "latest": {
-      "id": "494fe852-b479-40a7-a0d1-92b69980d3e7",
-      "completedAt": 1795865936141,
+      "id": "e7ec5a9b-8c7b-4981-bda4-2d2e798f8dc3",
+      "completedAt": 1795866654795,
       "output": "/Users/eugenius/Work/ClearMyBill/docs/hackathon/video/clearmybill-demo.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "b74eb49b-f224-4bcd-8791-d64a0bc4ee33"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "b74eb49b-f224-4bcd-8791-d64a0bc4ee33"
+    ]
   },
   "pendingArtifactCleanup": []
 }
