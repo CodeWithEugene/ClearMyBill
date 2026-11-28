@@ -3,14 +3,16 @@ import { Hono, type Context } from "hono";
 import { z } from "zod";
 import { issueNonce, walletFromHeader } from "./auth.js";
 import { checkBill } from "./domain/checks.js";
+import { chainTotals, toUsdc, type ChainBill } from "./domain/accounts.js";
 import { invoiceHash, normaliseInvoice } from "./domain/invoice.js";
-import type { Bill, BillReader, RegisterSearch, Store, StoryWriter } from "./ports.js";
+import type { Bill, BillReader, ChainReader, RegisterSearch, Store, StoryWriter } from "./ports.js";
 
 export type Deps = {
   store: Store;
   reader: BillReader;
   registers: RegisterSearch;
   writer: StoryWriter;
+  chain: ChainReader;
   now: () => Date;
   /** checksPerHour caps hospital checks per caller, to keep Firecrawl inside its free tier. */
   limits: { aiPerHour: number; checksPerHour?: number };
@@ -35,6 +37,19 @@ export function createApp(d: Deps) {
   const underAiLimit = async (wallet: string) => {
     const now = d.now();
     return (await d.store.hit(`ai:${wallet}`, now, new Date(+now - HOUR))) <= d.limits.aiPerHour;
+  };
+
+  // One chain read per CHAIN_TTL per instance; a failed read isn't cached, so the next request retries.
+  let chainCache: { at: number; bills: Promise<ChainBill[]> } | undefined;
+  const chainBills = () => {
+    const now = +d.now();
+    if (!chainCache || now - chainCache.at >= CHAIN_TTL) {
+      const bills = d.chain.bills();
+      const entry = { at: now, bills };
+      chainCache = entry;
+      bills.catch(() => { if (chainCache === entry) chainCache = undefined; });
+    }
+    return chainCache.bills;
   };
 
   app.get("/auth/nonce", async (c) => c.json({ nonce: await issueNonce(d.store, d.now()) }));
@@ -145,9 +160,13 @@ export function createApp(d: Deps) {
   });
 
   app.get("/v1/stats", async (c) => {
-    // shortcut: held/released/refunded come from the program's accounts once the chain reader is wired in.
-    const [bills, facilities] = await Promise.all([d.store.listBills({ limit: 10_000 }), d.store.listFacilities()]);
-    return c.json({ billsCreated: bills.length, hospitals: facilities.length, heldUsdc: null, releasedUsdc: null, refundedUsdc: null });
+    const [bills, facilities, chain] = await Promise.all([
+      d.store.listBills({ limit: 10_000 }),
+      d.store.listFacilities(),
+      chainBills().then(chainTotals, () => null),
+    ]);
+    const onChain = chain ?? { billsOnChain: null, billsSettled: null, heldUsdc: null, releasedUsdc: null, refundedUsdc: null };
+    return c.json({ billsCreated: bills.length, hospitals: facilities.length, ...onChain, chainError: !chain });
   });
 
   // ---- Public, read-only API: never returns uploads, bill images or full names.
@@ -171,7 +190,13 @@ export function createApp(d: Deps) {
 
   app.get("/v1/bills/:id", async (c) => {
     const b = await d.store.getBill(c.req.param("id"));
-    return b ? c.json(await publicBill(b)) : fail(c, 404, "not_found", "No bill with that id.");
+    if (!b) return fail(c, 404, "not_found", "No bill with that id.");
+    // The Bill PDA's seeds are ["bill", invoice_hash], so a decoded Bill with this hash is that PDA.
+    const e = (await chainBills().catch(() => [])).find((x) => x.invoiceHash === b.invoiceHash);
+    const onChain = e
+      ? { status: e.status, raised: toUsdc(e.raised), released: toUsdc(e.released), refunded: toUsdc(e.refunded), deadline: new Date(e.deadline * 1000).toISOString() }
+      : null;
+    return c.json({ ...(await publicBill(b)), onChain });
   });
 
   app.get("/v1/facilities", async (c) =>
@@ -181,6 +206,7 @@ export function createApp(d: Deps) {
 }
 
 const CHECK_TTL = 7 * 24 * HOUR;
+const CHAIN_TTL = 15_000;
 const KES_PER_USDC = 129; // shortcut: fixed demo rate; swap for a live KES/USD feed before mainnet
 
 const simpleName = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();

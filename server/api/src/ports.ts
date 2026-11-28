@@ -1,3 +1,4 @@
+import type { ChainBill, ChainFacility } from "./domain/accounts.js";
 import type { BillReading } from "./domain/checks.js";
 
 /** The API's outside world. Real adapters live in src/adapters; tests pass fakes. */
@@ -63,4 +64,10 @@ export interface RegisterSearch {
 
 export interface StoryWriter {
   story(input: { notes: string; hospital: string; totalKes: number }): Promise<{ en: string; sw: string; whatsapp: string }>;
+}
+
+/** Reads the clearmybill program's accounts on Solana. Throws when the RPC fails. */
+export interface ChainReader {
+  bills(): Promise<ChainBill[]>;
+  facilities(): Promise<ChainFacility[]>;
 }

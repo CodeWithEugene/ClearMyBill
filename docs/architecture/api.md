@@ -54,11 +54,11 @@ Auth required, and the signed-in wallet must be the `ADMIN_WALLET` env var (403 
 | Route | Returns |
 |---|---|
 | `GET /api/v1/bills?status=confirmed&facility=<pubkey>&requester=<wallet>&limit=20&cursor=` | Bill summaries; `requester` must be a Solana address (400 otherwise) |
-| `GET /api/v1/bills/:id` | One bill: public fields, on-chain state, Explorer links |
+| `GET /api/v1/bills/:id` | One bill: public fields plus `onChain` (`{ status, raised, released, refunded, deadline }` in USDC, or `null` when the bill's account isn't on chain yet or the RPC fails) |
 | `GET /api/v1/facilities` | Verified facilities and payout wallets |
-| `GET /api/v1/stats` | Held, released, refunded, bills created, bills settled |
+| `GET /api/v1/stats` | Held, released, refunded, bills on chain, bills settled (from the program's accounts), bills created and hospitals (from the database) |
 
-Rate limit: 60 requests per minute per IP. Responses are cached for 15 seconds.
+Rate limit: 60 requests per minute per IP. On-chain figures come from `getProgramAccounts` on `SOLANA_RPC_URL` (default devnet) for `PROGRAM_ID`, cached for 15 seconds per instance. If the RPC fails, `/v1/stats` still answers 200 with the on-chain fields `null` and `chainError: true`.
 
 Example:
 
@@ -66,5 +66,5 @@ Example:
 curl https://clearmybill.codewitheugene.top/api/v1/stats
 ```
 ```json
-{ "heldUsdc": 1240.5, "releasedUsdc": 8810.0, "refundedUsdc": 75.0, "billsCreated": 14, "billsSettled": 6 }
+{ "billsCreated": 14, "hospitals": 3, "billsOnChain": 12, "billsSettled": 6, "heldUsdc": 1240.5, "releasedUsdc": 8810, "refundedUsdc": 75, "chainError": false }
 ```

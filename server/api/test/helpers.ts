@@ -30,6 +30,7 @@ export function setup(overrides: Partial<Deps> = {}) {
     reader: { read: async () => READING },
     registers: { search: async () => [] },
     writer: { story: async () => ({ en: "Story", sw: "Hadithi", whatsapp: "Please help" }) },
+    chain: { bills: async () => [], facilities: async () => [] },
     now: () => new Date("2026-11-28T09:00:00Z"),
     limits: { aiPerHour: 10 },
     ...overrides,
