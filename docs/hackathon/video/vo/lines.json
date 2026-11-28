@@ -1,0 +1,53 @@
+[
+ {
+  "id": "s1",
+  "say": "When a Kenyan family can't pay a hospital bill, they share a photo and an M-Pesa number. Donors just have to hope the money reaches the hospital.",
+  "show": "When a Kenyan family can't pay a hospital bill, they share a photo and an M-Pesa number. Donors just have to hope the money reaches the hospital."
+ },
+ {
+  "id": "s2",
+  "say": "On Clear My Bill, the family snaps the bill. Claude reads it, and the app flags anything that doesn't add up. Here, the line items don't match the total, so the family fixes it.",
+  "show": "On ClearMyBill, the family snaps the bill. Claude reads it, and the app flags anything that doesn't add up. Here, the line items don't match the total, so the family fixes it."
+ },
+ {
+  "id": "s3",
+  "say": "Then the app checks the hospital against our on-chain registry. Only verified hospitals, each with one payout account, can receive a bill.",
+  "show": "Then the app checks the hospital against our on-chain registry. Only verified hospitals, each with one payout account, can receive a bill."
+ },
+ {
+  "id": "s4",
+  "say": "They sign one transaction. That opens an escrow, tied to this exact invoice. The same bill can't be listed twice.",
+  "show": "They sign one transaction. That opens an escrow, tied to this exact invoice. The same bill can't be listed twice."
+ },
+ {
+  "id": "s5",
+  "say": "Anyone with the link can give. A relative abroad sends U S D C. It arrives in seconds, and the gift shows up here, with a link to the chain.",
+  "show": "Anyone with the link can give. A relative abroad sends USDC. It arrives in seconds, and the gift shows up here, with a link to the chain."
+ },
+ {
+  "id": "s6",
+  "say": "The hospital's finance office checks the invoice, confirms it, and releases what's been raised. Only the hospital's wallet can do this.",
+  "show": "The hospital's finance office checks the invoice, confirms it, and releases what's been raised. Only the hospital's wallet can do this."
+ },
+ {
+  "id": "s7",
+  "say": "On Solana Explorer, you can see the money move from the bill's escrow straight into the hospital's payout account. Nowhere else.",
+  "show": "On Solana Explorer, you can see the money move | from the bill's escrow straight into the hospital's payout account. Nowhere else."
+ },
+ {
+  "id": "s8",
+  "say": "The transparency page reads every bill and hospital from the program, so anyone can audit it.",
+  "show": "The transparency page reads every bill and hospital from the program, so anyone can audit it."
+ },
+ {
+  "id": "s9",
+  "say": "Built in Nairobi by Eugene Mu-tembay, a health data engineer at Aha-dee, and C T O of Medi-Bora.",
+  "show": "Built in Nairobi by Eugene Mutembei, a health data engineer at AHADI and CTO of MediBora.",
+  "length_scale": 0.86
+ },
+ {
+  "id": "s10",
+  "say": "Your money goes to the hospital, or it comes back to you. Nobody else can touch it. Not even us. Clear My Bill, on Solana.",
+  "show": "Your money goes to the hospital, or it comes back to you. Nobody else can touch it. Not even us. ClearMyBill, on Solana."
+ }
+]
