@@ -110,6 +110,16 @@ export function BillView({ params }: { params: Promise<{ billId: string }> }) {
               <p className="mt-2 text-sm text-muted">The hospital&apos;s confirmation is the real check.</p></Notice>
           )}
           {onchain && <Feed activity={chain!.activity} />}
+          <section aria-labelledby="ask-bill" className="card grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <h2 id="ask-bill" className="text-[20px]">Questions before you give?</h2>
+              <p className="mt-1 text-muted">Our AI assistant answers from this bill&apos;s public details and its escrow on Solana. It never asks for keys or personal data.</p>
+            </div>
+            <button type="button" className="btn btn-primary" onClick={() =>
+              window.dispatchEvent(new CustomEvent("cmb-chat-open", { detail: { question: "What should I know about this bill before I give?" } }))}>
+              Ask about this bill
+            </button>
+          </section>
           <ReportLink billId={bill.id} />
         </article>
 

@@ -49,6 +49,17 @@ export function ChatAssistant() {
     input.current?.focus();
   };
 
+  // Other parts of the site (e.g. "Ask about this bill") open the chat with a suggested question.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      open();
+      if (q) setDraft(q);
+    };
+    window.addEventListener("cmb-chat-open", onOpen);
+    return () => window.removeEventListener("cmb-chat-open", onOpen);
+  });
+
   async function send(text: string) {
     const history = msgs ?? [];
     const content = text.trim();
