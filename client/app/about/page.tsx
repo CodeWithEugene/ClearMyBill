@@ -12,11 +12,11 @@ export default function About() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
-      <section className="band flex min-h-[70svh] items-end pb-[clamp(48px,7vw,96px)] pt-[clamp(80px,12vw,160px)]">
-        <div className="wrap">
+      <section className="band flex min-h-[70svh] items-center pb-[clamp(48px,7vw,96px)] pt-[clamp(80px,12vw,160px)]">
+        <div className="wrap text-center">
           <p className="eyebrow">About</p>
-          <h1 className="max-w-[18ch]">Harambee, with <span className="hl">receipts</span>.</h1>
-          <p className="lead mt-6">Kenyans have always pulled together when a hospital bill is too big for one family. We built ClearMyBill so that generosity can travel further, faster, and land exactly where it was meant to.</p>
+          <h1 className="mx-auto max-w-[18ch]">Harambee, with <span className="hl">receipts</span>.</h1>
+          <p className="lead center mt-6">Kenyans have always pulled together when a hospital bill is too big for one family. We built ClearMyBill so that generosity can travel further, faster, and land exactly where it was meant to.</p>
         </div>
       </section>
 

@@ -15,11 +15,11 @@ export default function Donors() {
       <JsonLd data={[faqSchema(FAQ.donors), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "For donors", path: "/donors" }])]} />
 
       <section className="band-lime flex min-h-[70svh] items-center py-[clamp(56px,8vw,112px)]">
-        <div className="wrap">
+        <div className="wrap text-center">
           <p className="eyebrow">For donors</p>
-          <h1 className="max-w-[16ch]">Your money goes to the hospital, or <span className="hl">comes back</span> to you.</h1>
-          <p className="lead mt-6">No middleman, no personal M-Pesa, no hoping. The escrow behind every bill has two exits, and neither of them is somebody&apos;s pocket.</p>
-          <p className="answer mt-10 border-ink"><strong>Is it safe to donate to a hospital bill fundraiser online?</strong>On ClearMyBill, yes: your gift is held on the Solana blockchain in an escrow that can only release to the hospital&apos;s verified wallet, after the hospital confirms the bill. If it never confirms, you claim a full refund.</p>
+          <h1 className="mx-auto max-w-[16ch]">Your money goes to the hospital, or <span className="hl">comes back</span> to you.</h1>
+          <p className="lead center mt-6">No middleman, no personal M-Pesa, no hoping. The escrow behind every bill has two exits, and neither of them is somebody&apos;s pocket.</p>
+          <p className="answer mt-12"><strong>Is it safe to donate to a hospital bill fundraiser online?</strong>On ClearMyBill, yes: your gift is held on the Solana blockchain in an escrow that can only release to the hospital&apos;s verified wallet, after the hospital confirms the bill. If it never confirms, you claim a full refund.</p>
         </div>
       </section>
 

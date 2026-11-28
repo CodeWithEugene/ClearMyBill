@@ -34,15 +34,15 @@ export default function Transparency() {
                 <li key={label}><b className="num">{live ? "…" : "—"}</b><span>{label}</span></li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-muted">
+            <p className="mt-4 text-center text-sm text-muted">
               {live ? "Totals refresh every 15 seconds from Solana devnet." : "Live totals appear here once the program is deployed to Solana devnet during the hackathon."}{" "}
               Raw data: <Link href="/developers#api" className="arrow-link">public API</Link>.
             </p>
           </div>
 
           <div>
-            <h2 className="text-[clamp(24px,2.4vw,32px)]">Verified hospitals</h2>
-            <p className="mt-3 text-muted">Funds can only ever be released to these payout wallets. Hospitals marked “demo” are fictional, for testing on devnet.</p>
+            <h2 className="text-center text-[clamp(24px,2.4vw,32px)]">Verified hospitals</h2>
+            <p className="mx-auto mt-3 max-w-[60ch] text-center text-muted">Funds can only ever be released to these payout wallets. Hospitals marked “demo” are fictional, for testing on devnet.</p>
             <div className="table-wrap mt-6">
               <table>
                 <caption className="visually-hidden">Verified hospitals and their payout wallets</caption>

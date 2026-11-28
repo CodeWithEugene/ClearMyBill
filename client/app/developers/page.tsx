@@ -43,15 +43,15 @@ export default function Developers() {
       <JsonLd data={[tech, breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Developers", path: "/developers" }])]} />
 
       <section className="band-ink py-[clamp(56px,8vw,112px)]">
-        <div className="wrap">
+        <div className="wrap text-center">
           <p className="eyebrow">For developers</p>
-          <h1 className="max-w-[16ch]">Read it. Audit it. <span className="hl">Build on it.</span></h1>
-          <p className="lead mt-6">ClearMyBill is open source under MIT. The money rules live in one Anchor program on Solana. Everything else, from the app to the API, is a convenience on top.</p>
-          <div className="btn-row mt-8">
+          <h1 className="mx-auto max-w-[16ch]">Read it. Audit it. <span className="hl">Build on it.</span></h1>
+          <p className="lead center mt-6">ClearMyBill is open source under MIT. The money rules live in one Anchor program on Solana. Everything else, from the app to the API, is a convenience on top.</p>
+          <div className="btn-row center mt-8">
             <a href={SITE.repo} className="btn btn-lime" rel="noopener">View on GitHub</a>
             <a href="#api" className="btn btn-ghost">Public API</a>
           </div>
-          <dl className="mt-12 grid gap-4 md:grid-cols-3">
+          <dl className="mt-12 grid gap-4 text-left md:grid-cols-3">
             <div className="rounded-[var(--radius-m)] bg-white/10 p-5"><dt className="text-sm text-[#A1A1B0]">Program ID (devnet)</dt><dd className="mono m-0 mt-1 break-all font-bold">{SITE.programId || "Deploying to devnet"}</dd></div>
             <div className="rounded-[var(--radius-m)] bg-white/10 p-5"><dt className="text-sm text-[#A1A1B0]">Framework</dt><dd className="m-0 mt-1 font-bold">Anchor (Rust) + SPL Token</dd></div>
             <div className="rounded-[var(--radius-m)] bg-white/10 p-5"><dt className="text-sm text-[#A1A1B0]">IDL</dt><dd className="m-0 mt-1 font-bold"><a href={`${SITE.repo}/tree/main/server`} className="text-lime" rel="noopener">server/target/idl</a></dd></div>
@@ -120,11 +120,11 @@ console.log(b.raised, b.released, b.status);
           </div>
 
           <div className="card card-lime">
-            <h2 className="text-[clamp(24px,2.4vw,32px)]">Ideas to build</h2>
+            <h2 className="text-center text-[clamp(24px,2.4vw,32px)]">Ideas to build</h2>
             <ul className="mt-5 grid gap-3 md:grid-cols-3">
-              <li className="rounded-2xl bg-white/60 p-5"><b>WhatsApp bot</b><p className="mt-1">Posts progress to the family group each time a gift lands.</p></li>
-              <li className="rounded-2xl bg-white/60 p-5"><b>Hospital export</b><p className="mt-1">Reconciles releases with the hospital&apos;s billing system.</p></li>
-              <li className="rounded-2xl bg-white/60 p-5"><b>Indexer</b><p className="mt-1">Streams program events into analytics for donors and press.</p></li>
+              <li className="rounded-2xl bg-indigo p-5 text-white"><b>WhatsApp bot</b><p className="mt-1">Posts progress to the family group each time a gift lands.</p></li>
+              <li className="rounded-2xl bg-indigo p-5 text-white"><b>Hospital export</b><p className="mt-1">Reconciles releases with the hospital&apos;s billing system.</p></li>
+              <li className="rounded-2xl bg-indigo p-5 text-white"><b>Indexer</b><p className="mt-1">Streams program events into analytics for donors and press.</p></li>
             </ul>
           </div>
         </div>

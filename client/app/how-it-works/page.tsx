@@ -83,11 +83,13 @@ export default function HowItWorks() {
       </section>
 
       <section className="section">
-        <div className="wrap center text-center">
+        <div className="wrap">
+          <div className="band rounded-[var(--radius-l)] px-6 py-[clamp(48px,7vw,88px)] text-center">
           <h2>Ready when you are.</h2>
           <div className="btn-row center mt-8">
-            <Link href="/sign-up" className="btn btn-primary">Start a fundraiser</Link>
+            <Link href="/sign-up" className="btn btn-lime">Start a fundraiser</Link>
             <Link href="/developers" className="btn btn-ghost">Read the program</Link>
+          </div>
           </div>
         </div>
       </section>

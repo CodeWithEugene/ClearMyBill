@@ -198,10 +198,10 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="pb-[clamp(64px,9vw,128px)]">
+      <section className="band overflow-hidden">
         <div className="wrap">
-          <div className="band grid items-center gap-10 overflow-hidden rounded-[var(--radius-l)] px-[clamp(24px,5vw,72px)] pt-[clamp(40px,6vw,72px)] lg:grid-cols-[1.2fr_1fr]">
-            <div className="pb-[clamp(40px,6vw,72px)]">
+          <div className="grid items-center gap-10 pt-[clamp(48px,7vw,96px)] lg:grid-cols-[1.2fr_1fr]">
+            <div className="pb-[clamp(48px,7vw,96px)]">
               <p className="eyebrow">Free for families and donors</p>
               <h2>Clear the bill. <span className="hl">Together.</span></h2>
               <p className="lead mt-5">Start a fundraiser in minutes, or open a bill someone shared with you and give. Every shilling goes straight to the hospital.</p>
@@ -210,7 +210,7 @@ export default function Home() {
                 <Link href="/donors" className="btn btn-ghost">I want to give</Link>
               </div>
             </div>
-            <div className="-mb-24 self-end"><PhoneBill /></div>
+            <div className="-mb-24 self-end lg:justify-self-end"><PhoneBill /></div>
           </div>
         </div>
       </section>
