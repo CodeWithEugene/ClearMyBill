@@ -29,6 +29,7 @@ export function appFromEnv(env: NodeJS.ProcessEnv = process.env) {
 
 function demoMemoryStore() {
   const s = memoryStore();
-  s.addFacility({ pubkey: "4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw", name: "Uhai Community Hospital", registryRef: "KMPDC-DEMO-0042", county: "Nairobi", payoutWallet: "4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw" });
+  // The devnet demo hospital (fictional): its on-chain Facility account and USDC payout account.
+  s.addFacility({ pubkey: "7aCMZgZKn36Q81zqT5xKNS3RL4NpjraG4qsBU62dDZmk", name: "Uhai Community Hospital", registryRef: "KMPDC-DEMO-0042", county: "Nairobi", payoutWallet: "Fzqpy4FoUTVyaRqEqwJqNrdkoUVJAWRHxiBFH4gDuwQx" });
   return s;
 }

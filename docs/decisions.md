@@ -44,3 +44,28 @@ Short records of choices that shape the build. Add new ones at the bottom. Don't
 
 **Date:** 2026-11-28
 **Decision:** Bills use Circle's devnet USDC (from faucet.circle.com). Local tests create their own mint. The mint is stored in `Config`, so nothing is hard-coded.
+
+## D8. Neon Postgres instead of Supabase
+
+**Date:** 2026-11-28
+**Decision:** Store off-chain data in Neon Postgres, provisioned through the Vercel Marketplace (free plan, `fra1`), with bill images in a private `bytea` column. Schema: `server/api/db/schema.sql`.
+**Why:** The team already runs everything on Vercel Pro; one less account, and the database URL is set on the API project automatically.
+**Cost:** We don't enter the Supabase partner track (credits only).
+
+## D9. Pollar for sign-in; Wallet Standard for program signatures
+
+**Date:** 2026-11-28
+**Decision:** Pollar handles Google and email sign-in and wallet creation. Phantom or Solflare (Wallet Standard) sign the API login message and every program instruction.
+**Why:** In `@pollar/core` 0.12.0, wallets Pollar holds can sign Solana SOL and SPL transfers but not arbitrary program instructions or messages (this replaces the open risk in D6). The screens explain why a second wallet is needed.
+
+## D10. Checks run locally, not on GitHub Actions
+
+**Date:** 2026-11-28
+**Decision:** `scripts/check.sh` runs the API, client and program checks locally. The GitHub workflow is manual-only.
+**Why:** Limited GitHub Actions minutes.
+
+## D11. Firecrawl free tier: cache and limit hospital checks
+
+**Date:** 2026-11-28
+**Decision:** One Firecrawl search per hospital name per week (cached in `facility_checks`), at most 20 checks per caller per hour, search results only (no page scraping).
+**Why:** The free plan has 1,000 credits a month.
