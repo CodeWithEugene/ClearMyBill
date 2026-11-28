@@ -13,7 +13,7 @@ export function Header() {
         </nav>
         <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
-          <Link href="/sign-in" className="btn btn-ghost btn-sm hidden sm:inline-flex">Sign in</Link>
+          <Link href="/sign-in" className="btn btn-lime btn-sm hidden sm:inline-flex">Sign in</Link>
           <Link href="/sign-up" className="btn btn-primary btn-sm hidden md:inline-flex">Start a fundraiser</Link>
           <details className="relative lg:hidden">
             <summary className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line [&::-webkit-details-marker]:hidden" aria-label="Menu">
