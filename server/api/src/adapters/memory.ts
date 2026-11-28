@@ -1,0 +1,44 @@
+import type { Bill, Facility, Store, Upload } from "../ports";
+
+/**
+ * In-memory Store for tests and local development.
+ * shortcut: data is lost on restart and not shared across serverless instances; production uses the Supabase store.
+ */
+export function memoryStore(): Store & { addFacility(f: Facility): void } {
+  const facilities: Facility[] = [];
+  const nonces = new Map<string, Date>();
+  const hits = new Map<string, Date[]>();
+  const uploads = new Map<string, Upload>();
+  const bills = new Map<string, Bill>();
+  const applications: Record<string, string>[] = [];
+  const reports: { billId: string; reason: string }[] = [];
+
+  return {
+    addFacility: (f) => void facilities.push(f),
+    listFacilities: async () => [...facilities],
+    issueNonce: async (n, exp) => void nonces.set(n, exp),
+    consumeNonce: async (n, now) => {
+      const exp = nonces.get(n);
+      nonces.delete(n);
+      return !!exp && exp > now;
+    },
+    hit: async (key, at, since) => {
+      const list = (hits.get(key) ?? []).filter((d) => d >= since);
+      list.push(at);
+      hits.set(key, list);
+      return list.length;
+    },
+    saveUpload: async (u) => void uploads.set(u.id, u),
+    getUpload: async (id) => uploads.get(id),
+    saveBill: async (b) => {
+      for (const existing of bills.values()) if (existing.invoiceHash === b.invoiceHash) return false;
+      bills.set(b.id, b);
+      return true;
+    },
+    getBill: async (id) => bills.get(id),
+    listBills: async ({ facility, limit }) =>
+      [...bills.values()].filter((b) => !facility || b.facility === facility).sort((a, b) => +b.createdAt - +a.createdAt).slice(0, limit),
+    saveApplication: async (a) => void applications.push(a),
+    saveReport: async (r) => void reports.push(r),
+  };
+}

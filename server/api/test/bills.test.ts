@@ -1,0 +1,94 @@
+import { describe, expect, it } from "vitest";
+import { invoiceHash } from "../src/domain/invoice";
+import { FACILITY, billPhoto, setup, wallet } from "./helpers";
+
+type App = ReturnType<typeof setup>["app"];
+const json = (body: unknown, auth?: string) => ({
+  method: "POST",
+  body: JSON.stringify(body),
+  headers: { "Content-Type": "application/json", ...(auth ? { Authorization: auth } : {}) },
+});
+
+async function uploaded(app: App, w: ReturnType<typeof wallet>) {
+  const res = await app.request("/api/bills/extract", { method: "POST", body: billPhoto(), headers: { Authorization: await w.auth(app) } });
+  return ((await res.json()) as { uploadId: string }).uploadId;
+}
+
+const newBill = (uploadId: string) => ({
+  uploadId, facility: FACILITY, invoiceNumber: "UCH-2026-018442", invoiceDate: "2026-11-26", totalKes: 382450,
+  story: { en: "Dad needs surgery.", sw: "Baba anahitaji upasuaji." },
+});
+
+describe("POST /api/facilities/verify", () => {
+  it("matches a hospital in our registry and returns public register evidence", async () => {
+    const evidence = [{ source: "KMPDC", url: "https://example.org/kmpdc", match: "Uhai Community Hospital, Nairobi" }];
+    const { app } = setup({ registers: { search: async () => evidence } });
+    const res = await app.request("/api/facilities/verify", json({ facilityName: "UHAI COMMUNITY HOSPITAL" }));
+    expect(await res.json()).toEqual({ verdict: "registry_match", facility: FACILITY, evidence });
+  });
+
+  it("says when a hospital is only in a public register, or nowhere", async () => {
+    const found = setup({ registers: { search: async () => [{ source: "SHA", url: "https://example.org/sha", match: "Mwangaza Mission Hospital" }] } });
+    expect(await (await found.app.request("/api/facilities/verify", json({ facilityName: "Mwangaza Mission Hospital" }))).json())
+      .toMatchObject({ verdict: "public_register_only", facility: null });
+    const none = setup();
+    expect(await (await none.app.request("/api/facilities/verify", json({ facilityName: "Nowhere Clinic" }))).json())
+      .toMatchObject({ verdict: "not_found", facility: null, evidence: [] });
+  });
+
+  it("rejects a missing facility name", async () => {
+    const { app } = setup();
+    expect((await app.request("/api/facilities/verify", json({}))).status).toBe(400);
+  });
+});
+
+describe("POST /api/bills", () => {
+  it("saves the bill and returns the invoice hash the program uses as the seed", async () => {
+    const { app } = setup();
+    const w = wallet();
+    const res = await app.request("/api/bills", json(newBill(await uploaded(app, w)), await w.auth(app)));
+    expect(res.status).toBe(201);
+    const body = (await res.json()) as { billId: string; invoiceHash: string; targetUsdc: number };
+    expect(body.invoiceHash).toBe(invoiceHash(FACILITY, "UCH-2026-018442"));
+    expect(body.targetUsdc).toBe(2964.73); // KSh 382,450 at KSh 129 per USDC
+  });
+
+  it("rejects the same invoice at the same hospital twice", async () => {
+    const { app } = setup();
+    const w = wallet();
+    await app.request("/api/bills", json(newBill(await uploaded(app, w)), await w.auth(app)));
+    const again = await app.request("/api/bills", json(newBill(await uploaded(app, w)), await w.auth(app)));
+    expect(again.status).toBe(409);
+  });
+
+  it("only lets the wallet that uploaded the bill use it, and only for a registered hospital", async () => {
+    const { app } = setup();
+    const owner = wallet(), other = wallet();
+    const uploadId = await uploaded(app, owner);
+    expect((await app.request("/api/bills", json(newBill(uploadId), await other.auth(app)))).status).toBe(404);
+    expect((await app.request("/api/bills", json({ ...newBill(uploadId), facility: "11111111111111111111111111111111" }, await owner.auth(app)))).status).toBe(400);
+    expect((await app.request("/api/bills", json(newBill(uploadId)))).status).toBe(401);
+  });
+});
+
+describe("public API", () => {
+  it("shows a bill without the upload, the bill image or the patient's name", async () => {
+    const { app } = setup();
+    const w = wallet();
+    const { billId } = (await (await app.request("/api/bills", json(newBill(await uploaded(app, w)), await w.auth(app)))).json()) as { billId: string };
+    const res = await app.request(`/api/v1/bills/${billId}`);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toMatchObject({ id: billId, hospital: { name: "Uhai Community Hospital", pubkey: FACILITY }, totalKes: 382450, patientNameMasked: "J*** K***" });
+    const text = JSON.stringify(body);
+    expect(text).not.toContain("uploadId");
+    expect(text).not.toContain("Joseph");
+  });
+
+  it("returns 404 for an unknown bill, and lists bills and verified hospitals", async () => {
+    const { app } = setup();
+    expect((await app.request("/api/v1/bills/nope")).status).toBe(404);
+    expect(await (await app.request("/api/v1/bills")).json()).toEqual({ bills: [] });
+    expect(await (await app.request("/api/v1/facilities")).json()).toMatchObject({ facilities: [{ name: "Uhai Community Hospital", pubkey: FACILITY }] });
+  });
+});

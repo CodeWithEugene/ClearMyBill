@@ -1,0 +1,57 @@
+import type { BillReading } from "./domain/checks";
+
+/** The API's outside world. Real adapters live in src/adapters; tests pass fakes. */
+
+export type Facility = { pubkey: string; name: string; registryRef: string; county: string; payoutWallet: string };
+
+export type Upload = { id: string; wallet: string; mediaType: string; bytes: Uint8Array; bill: BillReading; redFlags: string[]; createdAt: Date };
+
+export type Bill = {
+  id: string;
+  invoiceHash: string;
+  requester: string;
+  facility: string;
+  invoiceNumber: string;
+  invoiceDate: string;
+  totalKes: number;
+  targetUsdc: number;
+  kesPerUsdc: number;
+  patientNameMasked: string;
+  story: { en: string; sw: string };
+  redFlags: string[];
+  uploadId: string;
+  createdAt: Date;
+};
+
+export type Evidence = { source: string; url: string; match: string };
+
+export interface Store {
+  addFacility(f: Facility): Promise<void> | void;
+  listFacilities(): Promise<Facility[]>;
+  issueNonce(nonce: string, expiresAt: Date): Promise<void>;
+  /** True once, if the nonce exists and hasn't expired; then it's gone. */
+  consumeNonce(nonce: string, now: Date): Promise<boolean>;
+  /** Records a hit and returns how many hits the key has had since `since`. */
+  hit(key: string, at: Date, since: Date): Promise<number>;
+  saveUpload(u: Upload): Promise<void>;
+  getUpload(id: string): Promise<Upload | undefined>;
+  /** False if a bill with the same invoice hash already exists. */
+  saveBill(b: Bill): Promise<boolean>;
+  getBill(id: string): Promise<Bill | undefined>;
+  listBills(opts: { facility?: string; limit: number }): Promise<Bill[]>;
+  saveApplication(a: Record<string, string>): Promise<void>;
+  saveReport(r: { billId: string; reason: string }): Promise<void>;
+}
+
+export interface BillReader {
+  read(file: { bytes: Uint8Array; mediaType: string }): Promise<BillReading>;
+}
+
+export interface RegisterSearch {
+  /** Searches public facility registers (e.g. KMPDC, SHA lists) for a facility name. */
+  search(facilityName: string): Promise<Evidence[]>;
+}
+
+export interface StoryWriter {
+  story(input: { notes: string; hospital: string; totalKes: number }): Promise<{ en: string; sw: string; whatsapp: string }>;
+}

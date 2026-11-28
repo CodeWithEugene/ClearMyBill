@@ -1,0 +1,183 @@
+import { randomUUID } from "node:crypto";
+import { Hono, type Context } from "hono";
+import { z } from "zod";
+import { issueNonce, walletFromHeader } from "./auth";
+import { checkBill } from "./domain/checks";
+import { invoiceHash, normaliseInvoice } from "./domain/invoice";
+import type { Bill, BillReader, RegisterSearch, Store, StoryWriter } from "./ports";
+
+export type Deps = {
+  store: Store;
+  reader: BillReader;
+  registers: RegisterSearch;
+  writer: StoryWriter;
+  now: () => Date;
+  limits: { aiPerHour: number };
+};
+
+const MAX_UPLOAD = 10 * 1024 * 1024;
+const MEDIA = new Set(["image/jpeg", "image/png", "application/pdf"]);
+const HOUR = 3_600_000;
+
+const fail = (c: Context, status: 400 | 401 | 404 | 409 | 413 | 415 | 429 | 502, code: string, message: string) =>
+  c.json({ error: { code, message } }, status);
+
+export function createApp(d: Deps) {
+  const app = new Hono().basePath("/api");
+
+  /** Signed-in wallet or null. */
+  const signedIn = (c: Context) => walletFromHeader(c.req.header("Authorization"), d.store, d.now());
+
+  /** True if this caller is still under the hourly AI limit. */
+  const underAiLimit = async (wallet: string) => {
+    const now = d.now();
+    return (await d.store.hit(`ai:${wallet}`, now, new Date(+now - HOUR))) <= d.limits.aiPerHour;
+  };
+
+  app.get("/auth/nonce", async (c) => c.json({ nonce: await issueNonce(d.store, d.now()) }));
+
+  app.post("/bills/extract", async (c) => {
+    const wallet = await signedIn(c);
+    if (!wallet) return fail(c, 401, "unauthorized", "Sign in with your wallet first.");
+    const form = await c.req.formData().catch(() => null);
+    const file = form?.get("file");
+    if (!(file instanceof File)) return fail(c, 400, "no_file", "Attach the bill as `file`.");
+    if (!MEDIA.has(file.type)) return fail(c, 415, "unsupported_type", "Upload a JPEG, PNG or PDF.");
+    if (file.size > MAX_UPLOAD) return fail(c, 413, "too_large", "The file must be 10 MB or smaller.");
+    if (!(await underAiLimit(wallet))) return fail(c, 429, "rate_limited", "Too many bill reads. Try again in an hour.");
+
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let reading;
+    try {
+      reading = await d.reader.read({ bytes, mediaType: file.type });
+    } catch {
+      return fail(c, 502, "read_failed", "We couldn't read this bill. Try a clearer photo, or enter the details by hand.");
+    }
+    const { bill, redFlags } = checkBill(reading, { today: d.now() });
+    const id = randomUUID();
+    await d.store.saveUpload({ id, wallet, mediaType: file.type, bytes, bill, redFlags, createdAt: d.now() });
+    return c.json({ uploadId: id, bill, redFlags });
+  });
+
+  app.post("/facilities/verify", async (c) => {
+    const parsed = VerifyBody.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", "Send { facilityName }.");
+    const name = parsed.data.facilityName;
+    const facility = (await d.store.listFacilities()).find((f) => sameName(f.name, name));
+    const evidence = await d.registers.search(name).catch(() => []);
+    const verdict = facility ? "registry_match" : evidence.length ? "public_register_only" : "not_found";
+    return c.json({ verdict, facility: facility?.pubkey ?? null, evidence });
+  });
+
+  app.post("/bills", async (c) => {
+    const wallet = await signedIn(c);
+    if (!wallet) return fail(c, 401, "unauthorized", "Sign in with your wallet first.");
+    const parsed = NewBill.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", parsed.error.issues[0]?.message ?? "Invalid bill.");
+    const b = parsed.data;
+    const upload = await d.store.getUpload(b.uploadId);
+    if (!upload || upload.wallet !== wallet) return fail(c, 404, "no_upload", "Upload the bill first.");
+    const facility = (await d.store.listFacilities()).find((f) => f.pubkey === b.facility);
+    if (!facility) return fail(c, 400, "unknown_hospital", "That hospital isn't in the ClearMyBill registry yet.");
+
+    const hash = invoiceHash(facility.pubkey, b.invoiceNumber);
+    const { redFlags } = checkBill({ ...upload.bill, invoiceNumber: b.invoiceNumber, invoiceDate: b.invoiceDate, total: b.totalKes }, { today: d.now(), registryName: facility.name });
+    const targetUsdc = Math.round((b.totalKes / KES_PER_USDC) * 100) / 100;
+    const id = randomUUID().replace(/-/g, "").slice(0, 10);
+    const saved = await d.store.saveBill({
+      id, invoiceHash: hash, requester: wallet, facility: facility.pubkey, invoiceNumber: normaliseInvoice(b.invoiceNumber),
+      invoiceDate: b.invoiceDate, totalKes: b.totalKes, targetUsdc, kesPerUsdc: KES_PER_USDC,
+      patientNameMasked: upload.bill.patientName, story: b.story, redFlags, uploadId: upload.id, createdAt: d.now(),
+    });
+    if (!saved) return fail(c, 409, "duplicate", "This bill already has a fundraiser.");
+    return c.json({ billId: id, invoiceHash: hash, targetUsdc, redFlags }, 201);
+  });
+
+  app.post("/story", async (c) => {
+    const wallet = await signedIn(c);
+    if (!wallet) return fail(c, 401, "unauthorized", "Sign in with your wallet first.");
+    const parsed = StoryBody.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", "Send { notes, hospital, totalKes }.");
+    if (!(await underAiLimit(wallet))) return fail(c, 429, "rate_limited", "Too many drafts. Try again in an hour.");
+    try {
+      return c.json(await d.writer.story(parsed.data));
+    } catch {
+      return fail(c, 502, "write_failed", "We couldn't draft the story. Write your own, or try again.");
+    }
+  });
+
+  app.post("/facilities/apply", async (c) => {
+    const parsed = Application.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", parsed.error.issues[0]?.message ?? "Invalid application.");
+    await d.store.saveApplication(parsed.data);
+    return c.json({ ok: true }, 201);
+  });
+
+  app.post("/reports", async (c) => {
+    const parsed = Report.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", "Send { billId, reason }.");
+    await d.store.saveReport(parsed.data);
+    return c.json({ ok: true }, 201);
+  });
+
+  app.get("/v1/stats", async (c) => {
+    // shortcut: held/released/refunded come from the program's accounts once the chain reader is wired in.
+    const [bills, facilities] = await Promise.all([d.store.listBills({ limit: 10_000 }), d.store.listFacilities()]);
+    return c.json({ billsCreated: bills.length, hospitals: facilities.length, heldUsdc: null, releasedUsdc: null, refundedUsdc: null });
+  });
+
+  // ---- Public, read-only API: never returns uploads, bill images or full names.
+  const publicBill = async (b: Bill) => {
+    const f = (await d.store.listFacilities()).find((x) => x.pubkey === b.facility);
+    return {
+      id: b.id, invoiceHash: b.invoiceHash, requester: b.requester,
+      hospital: f ? { name: f.name, pubkey: f.pubkey, registryRef: f.registryRef, county: f.county } : { pubkey: b.facility },
+      invoiceNumber: b.invoiceNumber, invoiceDate: b.invoiceDate, totalKes: b.totalKes, targetUsdc: b.targetUsdc,
+      patientNameMasked: b.patientNameMasked, story: b.story, redFlags: b.redFlags, createdAt: b.createdAt.toISOString(),
+    };
+  };
+
+  app.get("/v1/bills", async (c) => {
+    const limit = Math.min(Number(c.req.query("limit") ?? 20) || 20, 100);
+    const bills = await d.store.listBills({ facility: c.req.query("facility"), limit });
+    return c.json({ bills: await Promise.all(bills.map(publicBill)) });
+  });
+
+  app.get("/v1/bills/:id", async (c) => {
+    const b = await d.store.getBill(c.req.param("id"));
+    return b ? c.json(await publicBill(b)) : fail(c, 404, "not_found", "No bill with that id.");
+  });
+
+  app.get("/v1/facilities", async (c) =>
+    c.json({ facilities: (await d.store.listFacilities()).map(({ pubkey, name, registryRef, county, payoutWallet }) => ({ pubkey, name, registryRef, county, payoutWallet })) }));
+
+  return app;
+}
+
+const KES_PER_USDC = 129; // shortcut: fixed demo rate; swap for a live KES/USD feed before mainnet
+
+const simpleName = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const sameName = (a: string, b: string) => {
+  const x = simpleName(a), y = simpleName(b);
+  return x.includes(y) || y.includes(x);
+};
+
+const VerifyBody = z.object({ facilityName: z.string().trim().min(2).max(120) });
+const solanaAddress = z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/, "payoutWallet must be a Solana address");
+const StoryBody = z.object({ notes: z.string().max(1000), hospital: z.string().min(2).max(120), totalKes: z.number().positive() });
+const Application = z.object({
+  name: z.string().trim().min(2).max(120),
+  registryRef: z.string().trim().min(2).max(40),
+  county: z.string().trim().min(2).max(40),
+  contactEmail: z.string().email(),
+  payoutWallet: solanaAddress,
+});
+const Report = z.object({ billId: z.string().min(1).max(40), reason: z.string().trim().min(3).max(1000) });
+const NewBill = z.object({
+  uploadId: z.string().uuid(),
+  facility: z.string().min(32).max(44),
+  invoiceNumber: z.string().trim().min(1).max(64),
+  invoiceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "invoiceDate must be YYYY-MM-DD"),
+  totalKes: z.number().positive().max(100_000_000),
+  story: z.object({ en: z.string().max(1200), sw: z.string().max(1200) }),
+});
