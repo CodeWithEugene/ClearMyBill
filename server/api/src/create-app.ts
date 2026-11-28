@@ -1,21 +1,24 @@
 import { randomUUID } from "node:crypto";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
+import { SITE_LINKS } from "./assistant-knowledge.js";
 import { issueNonce, walletFromHeader } from "./auth.js";
 import { checkBill } from "./domain/checks.js";
 import { chainTotals, toUsdc, type ChainBill } from "./domain/accounts.js";
 import { invoiceHash, normaliseInvoice } from "./domain/invoice.js";
-import type { Bill, BillReader, ChainReader, RegisterSearch, Store, StoryWriter } from "./ports.js";
+import type { Asker, Assistant, Bill, BillReader, ChainReader, RegisterSearch, Store, StoryWriter } from "./ports.js";
 
 export type Deps = {
   store: Store;
   reader: BillReader;
   registers: RegisterSearch;
   writer: StoryWriter;
+  asker: Asker;
+  assistant: Assistant;
   chain: ChainReader;
   now: () => Date;
   /** checksPerHour caps hospital checks per caller, to keep Firecrawl inside its free tier. */
-  limits: { aiPerHour: number; checksPerHour?: number };
+  limits: { aiPerHour: number; checksPerHour?: number; asksPerHour?: number; assistantPerHour?: number };
   /** The only wallet allowed on /api/admin routes. Unset: admin routes are closed. */
   adminWallet?: string;
 };
@@ -37,6 +40,13 @@ export function createApp(d: Deps) {
   const underAiLimit = async (wallet: string) => {
     const now = d.now();
     return (await d.store.hit(`ai:${wallet}`, now, new Date(+now - HOUR))) <= d.limits.aiPerHour;
+  };
+
+  /** True if this caller IP (first X-Forwarded-For value) is still under `max` hits this hour for `kind`. */
+  const underIpLimit = async (c: Context, kind: string, max: number) => {
+    const now = d.now();
+    const caller = c.req.header("X-Forwarded-For")?.split(",")[0]?.trim() || "anon";
+    return (await d.store.hit(`${kind}:${caller}`, now, new Date(+now - HOUR))) <= max;
   };
 
   // One chain read per CHAIN_TTL per instance; a failed read isn't cached, so the next request retries.
@@ -81,10 +91,9 @@ export function createApp(d: Deps) {
     const parsed = VerifyBody.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return fail(c, 400, "invalid", "Send { facilityName }.");
     const name = parsed.data.facilityName;
-    const now = d.now();
-    const caller = c.req.header("X-Forwarded-For")?.split(",")[0]?.trim() || "anon";
-    if ((await d.store.hit(`check:${caller}`, now, new Date(+now - HOUR))) > (d.limits.checksPerHour ?? 20))
+    if (!(await underIpLimit(c, "check", d.limits.checksPerHour ?? 20)))
       return fail(c, 429, "rate_limited", "Too many hospital checks. Try again in an hour.");
+    const now = d.now();
     const facility = (await d.store.listFacilities()).find((f) => sameName(f.name, name));
     // One Firecrawl search per hospital name per week: the free tier has 1,000 credits a month.
     const key = simpleName(name);
@@ -135,6 +144,24 @@ export function createApp(d: Deps) {
     } catch {
       return fail(c, 502, "write_failed", "We couldn't draft the story. Write your own, or try again.");
     }
+  });
+
+  app.post("/assistant", async (c) => {
+    const parsed = AssistantBody.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", parsed.error.issues[0]?.message ?? "Invalid chat.");
+    if (!(await underIpLimit(c, "assistant", d.limits.assistantPerHour ?? 30)))
+      return fail(c, 429, "rate_limited", "Too many messages. Try again in an hour.");
+    const { messages, page, billId } = parsed.data;
+    const b = billId ? await d.store.getBill(billId) : undefined;
+    let reply;
+    try {
+      reply = await d.assistant.reply({ messages, page, bill: b && (await publicBillWithChain(b)) });
+    } catch {
+      return fail(c, 502, "assistant_failed", "Sorry, I can't answer right now. Try again in a moment, or see the FAQ.");
+    }
+    // The model picks links, so only known site paths (and this bill's page) get through: it can't send anyone to an invented URL.
+    const allowed = (href: string) => Object.hasOwn(SITE_LINKS, href) || (b !== undefined && href === `/b/${b.id}`);
+    return c.json({ answer: reply.answer, links: reply.links.filter((l) => allowed(l.href)).slice(0, 3) });
   });
 
   app.post("/facilities/apply", async (c) => {
@@ -188,15 +215,34 @@ export function createApp(d: Deps) {
     return c.json({ bills: await Promise.all(bills.map(publicBill)) });
   });
 
-  app.get("/v1/bills/:id", async (c) => {
-    const b = await d.store.getBill(c.req.param("id"));
-    if (!b) return fail(c, 404, "not_found", "No bill with that id.");
+  /** The public view plus the escrow's live state. The only bill data the asker ever sees. */
+  const publicBillWithChain = async (b: Bill) => {
     // The Bill PDA's seeds are ["bill", invoice_hash], so a decoded Bill with this hash is that PDA.
     const e = (await chainBills().catch(() => [])).find((x) => x.invoiceHash === b.invoiceHash);
     const onChain = e
       ? { status: e.status, raised: toUsdc(e.raised), released: toUsdc(e.released), refunded: toUsdc(e.refunded), deadline: new Date(e.deadline * 1000).toISOString() }
       : null;
-    return c.json({ ...(await publicBill(b)), onChain });
+    return { ...(await publicBill(b)), onChain };
+  };
+
+  app.get("/v1/bills/:id", async (c) => {
+    const b = await d.store.getBill(c.req.param("id"));
+    if (!b) return fail(c, 404, "not_found", "No bill with that id.");
+    return c.json(await publicBillWithChain(b));
+  });
+
+  app.post("/bills/:id/ask", async (c) => {
+    const parsed = AskBody.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return fail(c, 400, "invalid", "Send { question } (1 to 300 characters).");
+    const b = await d.store.getBill(c.req.param("id"));
+    if (!b) return fail(c, 404, "not_found", "No bill with that id.");
+    if (!(await underIpLimit(c, "ask", d.limits.asksPerHour ?? 20)))
+      return fail(c, 429, "rate_limited", "Too many questions. Try again in an hour.");
+    try {
+      return c.json(await d.asker.ask({ question: parsed.data.question, bill: await publicBillWithChain(b) }));
+    } catch {
+      return fail(c, 502, "ask_failed", "We couldn't answer that right now. The bill details above are still accurate; try again in a moment.");
+    }
   });
 
   app.get("/v1/facilities", async (c) =>
@@ -215,6 +261,13 @@ const sameName = (a: string, b: string) => {
   return x.includes(y) || y.includes(x);
 };
 
+const AssistantBody = z.object({
+  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(1000) })).min(1).max(12)
+    .refine((m) => m.at(-1)?.role === "user", "The last message must be from the user."),
+  page: z.string().regex(/^\//, "page must be a path").max(200).optional(),
+  billId: z.string().min(1).max(40).optional(),
+});
+const AskBody = z.object({ question: z.string().trim().min(1).max(300) });
 const VerifyBody = z.object({ facilityName: z.string().trim().min(2).max(120) });
 const solanaAddress = z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/, "payoutWallet must be a Solana address");
 const StoryBody = z.object({ notes: z.string().max(1000), hospital: z.string().min(2).max(120), totalKes: z.number().positive() });

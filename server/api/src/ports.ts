@@ -71,3 +71,16 @@ export interface ChainReader {
   bills(): Promise<ChainBill[]>;
   facilities(): Promise<ChainFacility[]>;
 }
+
+/** Answers a donor's question from a bill's public view only (what GET /api/v1/bills/:id returns). */
+export interface Asker {
+  ask(input: { question: string; bill: Record<string, unknown> }): Promise<{ answer: string; sources: string[] }>;
+}
+
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+export type SiteLink = { label: string; href: string };
+
+/** The site chatbot. Grounded in ClearMyBill's own content, plus one bill's public view when given. */
+export interface Assistant {
+  reply(input: { messages: ChatMessage[]; page?: string; bill?: Record<string, unknown> }): Promise<{ answer: string; links: SiteLink[] }>;
+}

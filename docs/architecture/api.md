@@ -37,6 +37,22 @@ Returns `{ "billId": "<short id>", "invoiceHash": "<hex>", "targetUsdc": 2964.73
 
 Public bill view: off-chain metadata (masked) merged with the on-chain `Bill` account and recent events.
 
+### `POST /api/bills/:id/ask`
+
+No sign-in (donors are anonymous). `{ "question": "Where does my money go?" }` (1 to 300 characters, 400 otherwise) → `{ "answer": "...", "sources": ["hospital.name", "onChain.status"] }`. `sources` names the bill fields the answer used.
+
+Claude sees only the public view that `GET /api/v1/bills/:id` returns (hospital, invoice number and date, amounts, masked name, story, red flags, `onChain`). It never sees uploads, images or full names. 404 for an unknown bill, 429 past `ASKS_PER_HOUR` (default 20) per caller IP (first `X-Forwarded-For` value), 502 with a friendly message if the model fails.
+
+### `POST /api/assistant`
+
+The site chatbot. No sign-in.
+
+Request: `{ "messages": [{ "role": "user" | "assistant", "content": "..." }], "page"?: "/donors", "billId"?: "<id>" }`. 1 to 12 messages, the last from the user, each 1 to 1000 characters; `page` is a path (starts with `/`) up to 200 characters; `billId` up to 40 characters. Anything else: 400.
+
+Response: `{ "answer": "...", "links": [{ "label": "How the guarantee works", "href": "/trust" }] }`. `links` holds 0 to 3 internal paths. The model picks them, and the API drops any that aren't on the allow-list in `server/api/src/assistant-knowledge.ts` (`/how-it-works`, `/families`, `/donors`, `/hospitals`, `/start`, `/transparency`, `/developers`, `/trust`, `/faq`, `/about`, `/privacy`, `/terms`), plus `/b/<billId>` for the bill in the request only.
+
+Answers come only from ClearMyBill's own content (a static module, cached as the system prompt). If `billId` names a real bill, the bill's public view (the same object `GET /api/v1/bills/:id` returns, including `onChain`) is added; an unknown `billId` is ignored. 429 past `ASSISTANT_PER_HOUR` (default 30) per caller IP, 502 with a friendly message if the model fails.
+
 ### `POST /api/facilities/apply`
 
 `{ "name", "registryRef", "county", "contactEmail", "payoutWallet" }`. Stored for admin review.

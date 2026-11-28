@@ -1,6 +1,6 @@
 import { createApp } from "./create-app.js";
 import { rpcChainReader } from "./adapters/chain.js";
-import { claudeBillReader, claudeStoryWriter } from "./adapters/claude.js";
+import { claudeAsker, claudeAssistant, claudeBillReader, claudeStoryWriter } from "./adapters/claude.js";
 import { firecrawlRegisters } from "./adapters/firecrawl.js";
 import { memoryStore } from "./adapters/memory.js";
 import { neonStore } from "./adapters/neon.js";
@@ -18,10 +18,12 @@ export function appFromEnv(env: NodeJS.ProcessEnv = process.env) {
     reader: claudeBillReader(),
     registers,
     writer: claudeStoryWriter(),
+    asker: claudeAsker(),
+    assistant: claudeAssistant(),
     chain: rpcChainReader(env.SOLANA_RPC_URL || "https://api.devnet.solana.com", env.PROGRAM_ID || "EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq"),
     now: () => new Date(),
     adminWallet: env.ADMIN_WALLET || undefined,
-    limits: { aiPerHour: Number(env.AI_PER_HOUR ?? 10), checksPerHour: Number(env.CHECKS_PER_HOUR ?? 20) },
+    limits: { aiPerHour: Number(env.AI_PER_HOUR ?? 10), checksPerHour: Number(env.CHECKS_PER_HOUR ?? 20), asksPerHour: Number(env.ASKS_PER_HOUR ?? 20), assistantPerHour: Number(env.ASSISTANT_PER_HOUR ?? 30) },
   });
 }
 
