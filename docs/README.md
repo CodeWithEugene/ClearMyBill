@@ -36,7 +36,7 @@ docs/
 │   ├── README.md                 system overview and diagram
 │   ├── solana-program.md         accounts, instructions, invariants, events
 │   ├── api.md                    every endpoint, request and response
-│   ├── data-model.md             Supabase tables and storage
+│   ├── data-model.md             Neon Postgres tables
 │   └── security-and-privacy.md   threat model, data protection, key handling
 └── hackathon/
     ├── README.md                 dates, deadline, rules, judging

@@ -1,8 +1,9 @@
--- ClearMyBill off-chain data. See docs/architecture/data-model.md.
+-- ClearMyBill off-chain data on Neon Postgres. See docs/architecture/data-model.md.
 -- Money state lives on Solana; these tables never decide anything about funds.
--- Row-level security is on and there are no policies: only the API's service role can read or write.
+-- Only the API connects (DATABASE_URL); the browser never talks to the database.
+-- Run once: psql "$DATABASE_URL" -f db/schema.sql   (safe to re-run)
 
-create table facilities (
+create table if not exists facilities (
   pubkey        text primary key,
   name          text not null,
   registry_ref  text not null,
@@ -11,18 +12,18 @@ create table facilities (
   created_at    timestamptz not null default now()
 );
 
-create table uploads (
+create table if not exists uploads (
   id            uuid primary key,
   wallet        text not null,
   media_type    text not null,
-  storage_path  text not null,
+  bytes         bytea not null,          -- the bill image: private, never served publicly
   bill          jsonb not null,          -- masked reading: never a full patient name
   red_flags     jsonb not null default '[]',
   created_at    timestamptz not null default now(),
   delete_after  timestamptz             -- set 30 days after the bill settles or refunds
 );
 
-create table bills (
+create table if not exists bills (
   id                  text primary key,
   invoice_hash        text not null unique,
   requester           text not null,
@@ -38,9 +39,15 @@ create table bills (
   upload_id           uuid not null references uploads(id),
   created_at          timestamptz not null default now()
 );
-create index bills_facility_idx on bills (facility, created_at desc);
+create index if not exists bills_facility_idx on bills (facility, created_at desc);
 
-create table facility_applications (
+create table if not exists facility_checks (
+  name       text primary key,            -- normalised facility name
+  evidence   jsonb not null,
+  checked_at timestamptz not null
+);
+
+create table if not exists facility_applications (
   id            uuid primary key default gen_random_uuid(),
   name          text not null,
   registry_ref  text not null,
@@ -51,36 +58,25 @@ create table facility_applications (
   created_at    timestamptz not null default now()
 );
 
-create table reports (
+create table if not exists reports (
   id         uuid primary key default gen_random_uuid(),
   bill_id    text not null,
   reason     text not null,
   created_at timestamptz not null default now()
 );
 
-create table auth_nonces (
+create table if not exists auth_nonces (
   nonce      text primary key,
   expires_at timestamptz not null
 );
 
-create table rate_hits (
+create table if not exists rate_hits (
   key text not null,
   at  timestamptz not null default now()
 );
-create index rate_hits_key_at_idx on rate_hits (key, at);
+create index if not exists rate_hits_key_at_idx on rate_hits (key, at);
 
-alter table facilities enable row level security;
-alter table uploads enable row level security;
-alter table bills enable row level security;
-alter table facility_applications enable row level security;
-alter table reports enable row level security;
-alter table auth_nonces enable row level security;
-alter table rate_hits enable row level security;
-
--- Private bucket for bill images: served only through short-lived signed URLs.
-insert into storage.buckets (id, name, public) values ('bills', 'bills', false) on conflict do nothing;
-
--- Demo hospitals (fictional) for devnet.
+-- Demo hospital (fictional) for devnet.
 insert into facilities (pubkey, name, registry_ref, county, payout_wallet) values
   ('4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw', 'Uhai Community Hospital', 'KMPDC-DEMO-0042', 'Nairobi', '4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw')
 on conflict do nothing;

@@ -38,7 +38,7 @@ export default function About() {
           </div>
           <div className="grid gap-5">
             <div className="card card-lime"><p className="text-sm font-bold uppercase tracking-wider">Built at</p><p className="mt-2 text-[28px] font-extrabold tracking-tight">Dev3pack Global Hackathon 2026</p><p className="mt-1">Nairobi build station</p></div>
-            <div className="card"><p className="text-sm font-bold uppercase tracking-wider text-muted">Built with</p><p className="mt-3 text-[17px]">Solana · Anchor · USDC · Claude · Firecrawl · Pollar · Supabase · Next.js</p></div>
+            <div className="card"><p className="text-sm font-bold uppercase tracking-wider text-muted">Built with</p><p className="mt-3 text-[17px]">Solana · Anchor · USDC · Claude · Firecrawl · Pollar · Neon · Next.js</p></div>
             <div className="card card-ink"><p className="text-sm font-bold uppercase tracking-wider text-[#A1A1B0]">Open source</p><p className="mt-3 text-[17px]">MIT licence. Read, fork and audit it on GitHub.</p><a href={SITE.repo} className="btn btn-lime mt-5" rel="noopener">View the repo</a></div>
             <Link href="/how-it-works" className="arrow-link">See how it works <span aria-hidden="true">→</span></Link>
           </div>

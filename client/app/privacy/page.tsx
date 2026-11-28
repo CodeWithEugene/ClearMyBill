@@ -28,7 +28,7 @@ export default function Privacy() {
           <ul>
             <li>Anthropic (Claude API), to read bill images.</li>
             <li>Firecrawl, to search public registers by facility name only.</li>
-            <li>Supabase, which stores our database and private files.</li>
+            <li>Neon, which hosts our database, including private bill images.</li>
             <li>Pollar, if you sign in with Google to get a wallet.</li>
             <li>Vercel, which hosts the site.</li>
           </ul>

@@ -1,8 +1,8 @@
-import type { Bill, Facility, Store, Upload } from "../ports.js";
+import type { Bill, Evidence, Facility, Store, Upload } from "../ports.js";
 
 /**
  * In-memory Store for tests and local development.
- * shortcut: data is lost on restart and not shared across serverless instances; production uses the Supabase store.
+ * shortcut: data is lost on restart and not shared across serverless instances; production uses the Neon store.
  */
 export function memoryStore(): Store & { addFacility(f: Facility): void } {
   const facilities: Facility[] = [];
@@ -12,6 +12,7 @@ export function memoryStore(): Store & { addFacility(f: Facility): void } {
   const bills = new Map<string, Bill>();
   const applications: Record<string, string>[] = [];
   const reports: { billId: string; reason: string }[] = [];
+  const checks = new Map<string, { evidence: Evidence[]; checkedAt: Date }>();
 
   return {
     addFacility: (f) => void facilities.push(f),
@@ -40,5 +41,7 @@ export function memoryStore(): Store & { addFacility(f: Facility): void } {
       [...bills.values()].filter((b) => !facility || b.facility === facility).sort((a, b) => +b.createdAt - +a.createdAt).slice(0, limit),
     saveApplication: async (a) => void applications.push(a),
     saveReport: async (r) => void reports.push(r),
+    getCheck: async (name) => checks.get(name),
+    saveCheck: async (name, evidence, at) => void checks.set(name, { evidence, checkedAt: at }),
   };
 }

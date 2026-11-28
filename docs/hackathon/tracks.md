@@ -10,7 +10,7 @@ Every project is in the main Solana track by default. Partner tracks are opt-in,
 | **Best Agentic App on Solana** | 250 USDC | Claude reads and checks bills and hospitals before money moves; Solana enforces where money can go. Matches the track's "security tools that flag risk before a user signs". | Planned |
 | **Firecrawl** | 3 months of Growth plan per member | Hospital verification agent searches public facility registers with Firecrawl | Planned |
 | **Pollar** | 350 / 150 USDC | Google sign-in and embedded Solana wallet for donors. Pollar lists "AI agent with a wallet" and shared balances among its ideas. **Requires a README section on how Pollar is integrated, and a video of 2 minutes max.** | Planned, see D6 |
-| **Supabase** | Credits per member | Postgres and private storage for off-chain metadata | Planned |
+| ~~Supabase~~ | Credits per member | Not entered: we moved the database to Neon Postgres on Vercel | Dropped |
 
 Not entered:
 - **Solana Mobile** (Seeker phones): needs a native Android app from the official template. See D1.

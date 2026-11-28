@@ -17,7 +17,7 @@ flowchart LR
     end
     C["Claude API"]
     F["Firecrawl"]
-    S["Supabase<br/>Postgres + private storage"]
+    S["Neon Postgres<br/>via Vercel"]
 
     UI -- "bill photo, metadata" --> API
     API --> C
@@ -36,7 +36,7 @@ flowchart LR
 |---|---|---|
 | Program | Money and bill status. The only source of truth for funds. | Store personal data |
 | API | AI calls, hospital checks, off-chain metadata, public read API | Hold keys that can move user funds |
-| Supabase | Bill metadata, masked AI output, stories, cached register checks, hospital applications | Decide anything about money |
+| Neon Postgres | Bill metadata, private bill images, masked AI output, stories, cached register checks, hospital applications | Decide anything about money |
 | Client | UI, building transactions for the user's wallet to sign | Hold secrets |
 
 The only key the server holds is the **admin key**, which can register and switch off hospitals. It can't move funds from any vault. During the hackathon it lives in a local keypair file and is used from scripts, not from the deployed API.
@@ -98,5 +98,5 @@ sequenceDiagram
 
 - [solana-program.md](solana-program.md): accounts, instructions, invariants, events
 - [api.md](api.md): endpoints
-- [data-model.md](data-model.md): Supabase tables and storage
+- [data-model.md](data-model.md): Neon Postgres tables
 - [security-and-privacy.md](security-and-privacy.md): threats and data protection

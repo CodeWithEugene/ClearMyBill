@@ -36,6 +36,24 @@ describe("POST /api/facilities/verify", () => {
       .toMatchObject({ verdict: "not_found", facility: null, evidence: [] });
   });
 
+  it("searches public registers once per hospital name, then answers from the cache (Firecrawl free tier)", async () => {
+    let calls = 0;
+    const { app } = setup({ registers: { search: async () => { calls++; return [{ source: "SHA", url: "https://example.org/sha", match: "Mwangaza" }]; } } });
+    await app.request("/api/facilities/verify", json({ facilityName: "Mwangaza Mission Hospital" }));
+    const again = await app.request("/api/facilities/verify", json({ facilityName: "  mwangaza mission hospital " }));
+    expect(calls).toBe(1);
+    expect(await again.json()).toMatchObject({ verdict: "public_register_only" });
+  });
+
+  it("limits hospital checks per caller per hour", async () => {
+    const { app } = setup({ limits: { aiPerHour: 10, checksPerHour: 2 } });
+    const statuses = [];
+    for (const name of ["A Hospital", "B Hospital", "C Hospital"]) {
+      statuses.push((await app.request("/api/facilities/verify", { ...json({ facilityName: name }), headers: { "Content-Type": "application/json", "X-Forwarded-For": "203.0.113.7" } })).status);
+    }
+    expect(statuses).toEqual([200, 200, 429]);
+  });
+
   it("rejects a missing facility name", async () => {
     const { app } = setup();
     expect((await app.request("/api/facilities/verify", json({}))).status).toBe(400);

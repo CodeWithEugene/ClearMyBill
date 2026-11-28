@@ -40,6 +40,9 @@ export interface Store {
   getBill(id: string): Promise<Bill | undefined>;
   listBills(opts: { facility?: string; limit: number }): Promise<Bill[]>;
   saveApplication(a: Record<string, string>): Promise<void>;
+  /** Cached public-register evidence for a normalised facility name. */
+  getCheck(name: string): Promise<{ evidence: Evidence[]; checkedAt: Date } | undefined>;
+  saveCheck(name: string, evidence: Evidence[], at: Date): Promise<void>;
   saveReport(r: { billId: string; reason: string }): Promise<void>;
 }
 

@@ -1,8 +1,8 @@
-# Data model (Supabase)
+# Data model (Neon Postgres)
 
-Supabase stores what can't or shouldn't go on-chain. **Money state is never stored here as truth.** Where a table mirrors chain data, the chain wins.
+Neon Postgres (through the Vercel Marketplace) stores what can't or shouldn't go on-chain. **Money state is never stored here as truth.** Where a table mirrors chain data, the chain wins.
 
-Row-level security is on for every table. Only the API's service role reads and writes. The browser never talks to Supabase directly.
+Only the API connects, with `DATABASE_URL`. The browser never talks to the database. Schema: `server/api/db/schema.sql`.
 
 ## Tables
 

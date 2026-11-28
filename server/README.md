@@ -23,7 +23,7 @@ Accounts and keys (all have free tiers):
 |---|---|---|
 | Anthropic | Bill reading, checks, story writing | `ANTHROPIC_API_KEY` |
 | Firecrawl | Hospital register checks | `FIRECRAWL_API_KEY` |
-| Supabase | Postgres and private bill image storage | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` |
+| Neon Postgres (Vercel Marketplace) | Off-chain data and private bill images | `DATABASE_URL` |
 | Pollar | Verifying Pollar sessions (test mode) | `POLLAR_SECRET_KEY` |
 | Solana RPC | Reading accounts, sending admin transactions | `SOLANA_RPC_URL` (default: devnet) |
 
@@ -51,7 +51,7 @@ server/
     │   ├── ai/                Claude prompts and JSON schemas
     │   ├── verify/            Firecrawl register checks
     │   ├── solana/            program client (generated from the IDL), RPC reads
-    │   ├── db/                Supabase client and queries
+    │   ├── adapters/          Claude, Firecrawl, Neon and in-memory implementations of the ports
     │   └── env.ts             env parsing, fails fast on missing keys
     └── test/                  Vitest, with Claude, Firecrawl and RPC stubbed
 ```
@@ -113,7 +113,7 @@ Rules:
 
 ## Run locally
 
-API (in-memory store unless Supabase keys are set):
+API (in-memory store unless `DATABASE_URL` is set):
 
 ```bash
 cd server/api && npm install && npm test && npm run dev
@@ -125,7 +125,7 @@ Program:
 cd server && anchor build && anchor test
 ```
 
-Database: run `server/api/supabase/migrations/0001_init.sql` in the Supabase SQL editor (tables, row-level security, the private `bills` bucket and a demo hospital).
+Database: run `psql "$DATABASE_URL" -f server/api/db/schema.sql` once (tables and a demo hospital; safe to re-run).
 
 Copy `server/api/.env.example` to `.env` and fill in the keys from the table above.
 

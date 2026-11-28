@@ -48,7 +48,7 @@ Red flags are warnings. The family must acknowledge them, and they are shown to 
 2. Use Firecrawl to search public registers, such as the Kenya Medical Practitioners and Dentists Council (KMPDC) facility list and the Social Health Authority (SHA) contracted facilities list.
 3. Claude compares the results and returns a verdict: `registry_match`, `public_register_only` or `not_found`, with the evidence and links.
 
-Results are cached in Supabase for 7 days, which keeps Firecrawl inside its free plan of 1,000 credits a month.
+Results are cached in the database for 7 days, and checks are limited per caller per hour, which keeps Firecrawl inside its free plan of 1,000 credits a month.
 
 To verify: the exact URLs and formats of the KMPDC and SHA lists.
 

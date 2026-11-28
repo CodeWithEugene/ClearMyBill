@@ -12,7 +12,8 @@ export type Deps = {
   registers: RegisterSearch;
   writer: StoryWriter;
   now: () => Date;
-  limits: { aiPerHour: number };
+  /** checksPerHour caps hospital checks per caller, to keep Firecrawl inside its free tier. */
+  limits: { aiPerHour: number; checksPerHour?: number };
 };
 
 const MAX_UPLOAD = 10 * 1024 * 1024;
@@ -63,8 +64,19 @@ export function createApp(d: Deps) {
     const parsed = VerifyBody.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return fail(c, 400, "invalid", "Send { facilityName }.");
     const name = parsed.data.facilityName;
+    const now = d.now();
+    const caller = c.req.header("X-Forwarded-For")?.split(",")[0]?.trim() || "anon";
+    if ((await d.store.hit(`check:${caller}`, now, new Date(+now - HOUR))) > (d.limits.checksPerHour ?? 20))
+      return fail(c, 429, "rate_limited", "Too many hospital checks. Try again in an hour.");
     const facility = (await d.store.listFacilities()).find((f) => sameName(f.name, name));
-    const evidence = await d.registers.search(name).catch(() => []);
+    // One Firecrawl search per hospital name per week: the free tier has 1,000 credits a month.
+    const key = simpleName(name);
+    const cached = await d.store.getCheck(key);
+    let evidence = cached && +now - +cached.checkedAt < CHECK_TTL ? cached.evidence : undefined;
+    if (!evidence) {
+      evidence = await d.registers.search(name).catch(() => []);
+      await d.store.saveCheck(key, evidence, now);
+    }
     const verdict = facility ? "registry_match" : evidence.length ? "public_register_only" : "not_found";
     return c.json({ verdict, facility: facility?.pubkey ?? null, evidence });
   });
@@ -154,6 +166,7 @@ export function createApp(d: Deps) {
   return app;
 }
 
+const CHECK_TTL = 7 * 24 * HOUR;
 const KES_PER_USDC = 129; // shortcut: fixed demo rate; swap for a live KES/USD feed before mainnet
 
 const simpleName = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();

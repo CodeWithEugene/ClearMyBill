@@ -29,7 +29,7 @@
 ClearMyBill handles health-related data, which Kenya's Data Protection Act 2019 treats as sensitive personal data.
 
 - **On-chain:** wallet addresses, amounts, the invoice hash, facility name and registration number. Never patient names, diagnoses or images.
-- **Off-chain (Supabase):** the bill image (private bucket), masked patient name, the story the family approves.
+- **Off-chain (Neon Postgres):** the bill image (a private column, only ever read by the API), masked patient name, the story the family approves.
 - **Public pages:** hospital, amounts, masked name if the family allows it, the approved story.
 - **Consent:** shown before upload, recorded with the upload.
 - **Retention:** bill images deleted 30 days after a bill settles or refunds.

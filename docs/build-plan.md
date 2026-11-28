@@ -11,7 +11,7 @@ All times are Nairobi time (EAT). Each block has an exit check. If a block runs 
 | Sat 12:30–16:00 | Program: all instructions and invariant tests | `anchor test` green; deployed to devnet; program ID in README | Drop `cancel_bill` (refunds still work after the deadline) |
 | Sat 16:00–18:00 | **Dev3pack feedback session** (Zoom link on the dashboard), in parallel with client scaffold | Got feedback on the idea; Next.js deployed to the domain | — |
 | Sat 18:00–22:00 | Client: bill page, contribute, hospital console (confirm, release), wallet connect | Full give → confirm → release loop works on devnet in the browser | Hospital console as one page with two buttons |
-| Sat 22:00–01:00 | API: bill reader (Claude), facility verify (Firecrawl), Supabase, `/start` flow | Upload a real-looking bill → fields → create bill | Facility verify shows cached results only |
+| Sat 22:00–01:00 | API: bill reader (Claude), facility verify (Firecrawl), Neon Postgres, `/start` flow | Upload a real-looking bill → fields → create bill | Facility verify shows cached results only |
 | Sun 01:00–03:00 | Pollar sign-in, story writer, marketing pages (home, how it works, developers, transparency) | Pages live; Google sign-in works | Pollar for sign-in only (D6); fewer marketing pages |
 | Sun 03:00–04:00 | Sleep or buffer | | |
 | Sun 04:00–06:00 | Seed demo data, fix bugs, README deployments table, public API | Two seeded hospitals, three demo bills in different states | |

@@ -34,7 +34,7 @@ Go through this before pressing submit. Target: submitted by Sunday 08:30 Nairob
 
 - [ ] Name: ClearMyBill
 - [ ] One-liner (max 120 chars): "Fundraise for a hospital bill on Solana. Every shilling is escrowed and can only pay the hospital."
-- [ ] Partner tracks ticked: DeFi, Agentic, Firecrawl, Pollar, Supabase
+- [ ] Partner tracks ticked: DeFi, Agentic, Firecrawl, Pollar
 - [ ] Category: DeFi (or Others)
 - [ ] Built during the hackathon
 - [ ] Program address

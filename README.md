@@ -52,7 +52,7 @@ docs/     product, architecture, AI, security, build plan and hackathon docs
 |---|---|
 | On-chain | Rust, Anchor, SPL Token (USDC), Solana devnet |
 | API | TypeScript, Hono, Node 22, deployed on Vercel |
-| Data | Supabase (Postgres and private file storage). No personal data goes on-chain. |
+| Data | Neon Postgres (via Vercel). Bill images are kept in a private database column. No personal data goes on-chain. |
 | AI | Claude API: bill reading (vision), consistency checks, fundraiser story writing |
 | Web data | Firecrawl: checks hospitals against public registers |
 | Wallets | Pollar (Google sign-in, embedded Solana wallet), Phantom and Solflare through Wallet Standard |
@@ -73,7 +73,7 @@ See [server/README.md](server/README.md#run-locally) and [client/README.md](clie
 
 ## Hackathon tracks
 
-Main Solana track, Kenya local track, Best DeFi App, Best Agentic App, Firecrawl, Pollar, Supabase. How we meet each track's rules: [docs/hackathon/tracks.md](docs/hackathon/tracks.md).
+Main Solana track, Kenya local track, Best DeFi App, Best Agentic App, Firecrawl, Pollar. How we meet each track's rules: [docs/hackathon/tracks.md](docs/hackathon/tracks.md).
 
 ## Built before vs during the hackathon
 
