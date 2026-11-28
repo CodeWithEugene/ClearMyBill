@@ -41,7 +41,8 @@ docs/
 └── hackathon/
     ├── README.md                 dates, deadline, rules, judging
     ├── tracks.md                 every track we enter and how we qualify
-    └── submission-checklist.md   what must exist before we press submit
+    ├── submission-checklist.md   what must exist before we press submit
+    └── submission.md             form copy, demo video script, judge Q&A
 ```
 
 ## Writing rules
