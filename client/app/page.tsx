@@ -174,7 +174,7 @@ export default function Home() {
       <section className="section band">
         <div className="wrap">
           <p className="eyebrow center text-center">How it works</p>
-          <h2 className="center text-center">Clear a bill in <span className="hl">four</span> steps</h2>
+          <h2 className="center text-center">Clear a bill in <span className="hl hl-white">four</span> steps</h2>
           <ol className="steps">
             <li><b>Snap the bill</b><span>We read it and check it in seconds.</span></li>
             <li><b>The hospital confirms</b><span>With its own wallet, so donors know it&apos;s real.</span></li>
@@ -198,7 +198,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="band overflow-hidden">
+      <section className="band mb-[clamp(48px,6vw,88px)] overflow-hidden">
         <div className="wrap">
           <div className="grid items-center gap-10 pt-[clamp(48px,7vw,96px)] lg:grid-cols-[1.2fr_1fr]">
             <div className="pb-[clamp(48px,7vw,96px)]">

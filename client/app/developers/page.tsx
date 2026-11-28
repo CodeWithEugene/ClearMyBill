@@ -59,7 +59,7 @@ export default function Developers() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="pb-[clamp(64px,9vw,128px)] pt-[clamp(32px,4vw,56px)]">
         <div className="wrap grid gap-16">
           <p className="answer"><strong>How does the ClearMyBill escrow work on Solana?</strong>Each bill is a program-derived account seeded by a hash of the hospital and invoice number, with a USDC vault the bill account owns. Funds can only leave the vault through <code className="mono">release</code>, to the hospital&apos;s registered payout account, or <code className="mono">claim_refund</code>, back to the original donor. The admin can register hospitals but has no path to move funds.</p>
 

@@ -44,7 +44,7 @@ export default function Hospitals() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="pb-[clamp(64px,9vw,128px)] pt-[clamp(32px,4vw,56px)]">
         <div className="wrap">
           <p className="answer"><strong>How do hospitals receive money from ClearMyBill?</strong>A hospital registers once with a payout wallet. When a family fundraises for one of its bills, the hospital confirms the invoice from its console. It can then release whatever is in that bill&apos;s escrow at any time, and the funds go only to its registered wallet.</p>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -62,7 +62,7 @@ export default function Hospitals() {
       <section className="section band">
         <div className="wrap">
           <p className="eyebrow center text-center">Joining</p>
-          <h2 className="center text-center">Live in <span className="hl">four</span> steps</h2>
+          <h2 className="center text-center">Live in <span className="hl hl-white">four</span> steps</h2>
           <ol className="steps">
             <li><b>Apply</b><span>Facility name, registration number, county and a contact.</span></li>
             <li><b>Add a payout wallet</b><span>The only address funds can ever be released to.</span></li>

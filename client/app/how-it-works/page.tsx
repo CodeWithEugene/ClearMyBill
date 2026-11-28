@@ -38,7 +38,7 @@ export default function HowItWorks() {
         answer={{ q: "How does ClearMyBill work?", a: "A family photographs a hospital bill. ClearMyBill reads and checks it, then opens an escrow on Solana keyed to that invoice. The hospital confirms the bill with its own wallet. Donors give USDC through a shared link. The hospital releases the money straight to its payout wallet, or donors are refunded if it never confirms." }}
       />
 
-      <section className="pb-[clamp(64px,9vw,128px)]">
+      <section className="pb-[clamp(32px,4vw,56px)]">
         <div className="wrap">
           <div className="mb-4 hidden grid-cols-[80px_1fr_1fr] gap-6 px-6 text-sm font-bold uppercase tracking-[0.08em] text-muted md:grid">
             <span /> <span>What you see</span> <span>What happens on-chain</span>
@@ -63,8 +63,8 @@ export default function HowItWorks() {
 
       <section className="section band-ink">
         <div className="wrap">
-          <p className="eyebrow">The bill&apos;s life</p>
-          <h2 className="max-w-[20ch]">Every bill ends cleared or refunded. Never anywhere else.</h2>
+          <p className="eyebrow text-center">The bill&apos;s life</p>
+          <h2 className="mx-auto max-w-[20ch] text-center">Every bill ends cleared or refunded. Never anywhere else.</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-4">
             {[
               ["Pending", "Open for gifts. Waiting for the hospital to confirm.", "bg-white/10"],
