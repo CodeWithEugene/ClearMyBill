@@ -11,6 +11,7 @@ export const metadata = pageMeta({
     "Kenyan families fundraise for hospital bills on ClearMyBill. Every gift is held on Solana and can only pay the hospital, or comes back to you. Free for families and donors.",
   path: "/",
 });
+metadata.alternates = { canonical: "/", languages: { "en-KE": "/", "sw-KE": "/sw" } };
 
 const faqs = [...FAQ.general.slice(0, 2), FAQ.donors[0], FAQ.families[0], FAQ.donors[1], FAQ.general[2]];
 
@@ -55,6 +56,7 @@ export default function Home() {
             <Link href="/how-it-works" className="btn btn-ghost">See how it works</Link>
           </div>
           <p className="mt-5 text-sm text-muted">Free for families and donors. Prototype on Solana devnet: no real money moves yet.</p>
+          <p className="mt-2 text-sm"><Link href="/sw" hrefLang="sw" lang="sw" className="text-muted underline">Kiswahili</Link></p>
         </div>
         <div className="wrap mt-12 pb-4">
           <HeroFilm />
@@ -95,7 +97,7 @@ export default function Home() {
             <table>
               <caption className="visually-hidden">A WhatsApp and M-Pesa fundraiser compared with ClearMyBill</caption>
               <thead>
-                <tr><th scope="col" className="!bg-white/10 !text-[#C9C5FF]"> </th><th scope="col" className="!bg-white/10 !text-[#C9C5FF]">WhatsApp fundraiser</th><th scope="col" className="!bg-white/10 !text-lime">ClearMyBill</th></tr>
+                <tr><th scope="col" className="!bg-white/10 !text-[#E3E1FF]"> </th><th scope="col" className="!bg-white/10 !text-[#E3E1FF]">WhatsApp fundraiser</th><th scope="col" className="!bg-white/10 !text-lime">ClearMyBill</th></tr>
               </thead>
               <tbody>
                 {compare.map(([row, old, cmb]) => (

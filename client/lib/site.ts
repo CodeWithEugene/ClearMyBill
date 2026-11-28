@@ -71,6 +71,16 @@ export const FAQ: Record<"families" | "donors" | "hospitals" | "general", Faq[]>
 
 export const ALL_FAQS: Faq[] = [...FAQ.general, ...FAQ.families, ...FAQ.donors, ...FAQ.hospitals];
 
+/** Kiswahili versions of the homepage FAQs, in the same order, for /sw. */
+export const FAQ_SW: Faq[] = [
+  { q: "ClearMyBill ni nini?", a: "ClearMyBill ni app ya wavuti, ya chanzo huria, ya kuchangisha pesa za bili za hospitali nchini Kenya. Familia inapiga picha ya bili, ClearMyBill inaisoma na kuikagua, na yeyote anaweza kuchangia USDC, dola ya kidijitali. Pesa zinashikiliwa kwenye blockchain ya Solana katika amana (escrow) inayoweza tu kulipa pochi iliyothibitishwa ya hospitali hiyo, au kuwarudishia wachangiaji." },
+  { q: "Pesa zangu zinaenda wapi?", a: "Moja kwa moja hospitalini, au zinarudi kwako. Kila bili ina akaunti yake ya amana kwenye Solana. Programu inayoiendesha inaweza tu kutuma pesa kwenye pochi ya malipo iliyosajiliwa ya hospitali, au kumrudishia kila mchangiaji iwapo hospitali haitathibitisha bili. Hakuna mwingine anayeweza kuzigusa pesa hizo: si familia, wala ClearMyBill. <a href=\"/trust\">Jinsi hakikisho linavyofanya kazi</a> (kwa Kiingereza)." },
+  { q: "Nitajuaje kwamba bili ni ya kweli?", a: "Kuna ukaguzi wa hatua tatu. ClearMyBill inasoma bili na kuonyesha chochote kisichojumlika sawasawa. Hospitali lazima iwe kwenye sajili yetu iliyothibitishwa. Na hospitali yenyewe inathibitisha bili kwa pochi yake kabla pesa yoyote haijaachiliwa kwake." },
+  { q: "Nahitaji nini ili kuanzisha harambee?", a: "Picha ya bili ya hospitali na simu tu. Ingia kwa Google au kwa pochi ya Solana, pakia bili, hakiki tulichosoma, kisha shiriki kiungo. Inachukua dakika chache." },
+  { q: "Naweza kuchangia nikiwa nje ya Kenya?", a: "Ndiyo. Unachangia USDC, dola ya kidijitali, ukiwa popote duniani. Ingia kwa Google upate pochi bila kuhitaji seed phrase, au unganisha Phantom au Solflare. Ada kwenye Solana ni sehemu ndogo tu ya senti." },
+  { q: "Hizi ni pesa halisi?", a: "Bado. ClearMyBill ni mfano wa hackathon unaoendeshwa kwenye Solana devnet, mtandao wa majaribio ambapo tokeni hazina thamani yoyote. Si huduma ya malipo wala ya uchangishaji yenye leseni. Mainnet na malipo kwa shilingi yatakuja baada ya hackathon." },
+];
+
 /** Demo data shown in product mock-ups. The hospital is fictional. */
 export const DEMO = {
   hospital: "Uhai Community Hospital",

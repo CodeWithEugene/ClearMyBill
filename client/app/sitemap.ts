@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 
 const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
   ["/", 1, "weekly"],
+  ["/sw", 0.9, "weekly"],
   ["/how-it-works", 0.9, "monthly"],
   ["/families", 0.9, "monthly"],
   ["/donors", 0.9, "monthly"],
