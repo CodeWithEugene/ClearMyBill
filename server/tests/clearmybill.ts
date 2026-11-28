@@ -304,6 +304,19 @@ describe("clearmybill", () => {
       c.env.setTime(c.env.now() + 30 * DAY + 1);
       c.env.expectFail(await one(c.ix.confirm(bill)), [c.hospital], "DeadlinePassed");
     });
+
+    it("a switched-off facility can't confirm, so its pending bills stay refundable", async () => {
+      // Security review finding 1: confirming would move donors' money out of the refundable
+      // state while release stays blocked, freezing it until the admin re-verifies the facility.
+      const c = await setup();
+      const { bill } = await withBill(c);
+      c.env.send(await one(c.ix.contribute(bill, c.donorA, 100 * USDC)), [c.donorA]);
+      c.env.send(await one(c.ix.setVerified(c.hospital.publicKey, false)), [c.admin]);
+      c.env.expectFail(await one(c.ix.confirm(bill)), [c.hospital], "FacilityNotVerified");
+      c.env.setTime(c.env.now() + 30 * DAY + 1);
+      c.env.send(await one(c.ix.refund(bill, c.donorA)), [c.donorA]);
+      checkAccounting(c, bill);
+    });
   });
 
   describe("invariant 5: refunds", () => {

@@ -7,7 +7,14 @@ use crate::state::{Bill, BillStatus, Facility};
 #[derive(Accounts)]
 pub struct ConfirmBill<'info> {
     pub authority: Signer<'info>,
-    #[account(seeds = [b"facility", authority.key().as_ref()], bump = facility.bump, has_one = authority)]
+    // `verified` here too: confirming ends donors' right to a refund, and a switched-off
+    // facility can't release, so its confirmed bills would be frozen.
+    #[account(
+        seeds = [b"facility", authority.key().as_ref()],
+        bump = facility.bump,
+        has_one = authority,
+        constraint = facility.verified @ ClearMyBillError::FacilityNotVerified
+    )]
     pub facility: Account<'info, Facility>,
     #[account(mut, has_one = facility)]
     pub bill: Account<'info, Bill>,

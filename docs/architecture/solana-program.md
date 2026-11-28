@@ -58,9 +58,9 @@ Anchor program `clearmybill`, in `server/programs/clearmybill/`. Deployed to dev
 | `register_facility(name, registry_ref)` | admin | Signer is `config.admin`; payout is a USDC token account | Creates `Facility` with `verified = true` |
 | `set_facility_verified(bool)` | admin | Signer is `config.admin` | Switches a facility on or off |
 | `create_bill(invoice_hash, target, deadline)` | requester | Facility is verified; `target > 0`; deadline between 1 and 60 days out | Creates `Bill` (status `Pending`) and its vault |
-| `confirm_bill()` | facility authority | Bill is `Pending`; deadline not passed; signer matches `bill.facility` | Status → `Confirmed`. Emits `BillConfirmed`. |
+| `confirm_bill()` | facility authority | Bill is `Pending`; deadline not passed; signer matches `bill.facility`; facility still verified | Status → `Confirmed`. Emits `BillConfirmed`. |
 | `contribute(amount)` | donor | Status is `Pending` or `Confirmed`; deadline not passed if `Pending`; `amount <= target - raised` | Moves USDC donor → vault; creates or adds to `Contribution` |
-| `release()` | facility authority | Status `Confirmed`; facility verified; vault balance > 0 | Moves the whole vault balance → `facility.payout`. If `released == target`, status → `Settled`. |
+| `release()` | facility authority | Status `Confirmed`; facility verified; something left to release | Moves what has been contributed and not yet released (`raised − released`) → `facility.payout`. If `released == target`, status → `Settled`. |
 | `cancel_bill()` | requester | Status `Pending` | Status → `Refunding` |
 | `claim_refund()` | donor | Status `Refunding`, or `Pending` with deadline passed; contribution not refunded | Moves `contribution.amount` vault → donor; marks refunded. Sets status `Refunding` if needed. |
 
@@ -83,5 +83,5 @@ The test suite must prove each of these:
 ## Known limits
 
 - A confirmed bill that never reaches its target keeps whatever was released. Nothing is refundable after confirmation, because the money is already the hospital's. This is intended: any amount reduces the bill.
-- One payout account per facility. Changing it means `set_facility_verified(false)` and re-registering.
+- One payout account per facility, fixed at registration. Changing it isn't supported yet (re-registering the same hospital fails by design); see [program-security-review.md](program-security-review.md) for this and other roadmap items.
 - `name` and `registry_ref` are public. No patient data is ever stored on-chain.
