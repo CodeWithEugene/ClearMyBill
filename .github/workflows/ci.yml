@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API (Vitest, tsc)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/api/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit
+
+  client:
+    name: Client (lint, tsc, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      # Public devnet program ID; every other variable has a safe default in lib/program.ts and next.config.ts.
+      NEXT_PUBLIC_PROGRAM_ID: EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npx eslint .
+      # PageProps and LayoutProps are generated route types, so tsc needs them first.
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npx next build
+
+  program:
+    name: Anchor program (build, IDL check, tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    env:
+      SOLANA_VERSION: 4.4.2
+      ANCHOR_VERSION: 0.32.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Cache Solana CLI, platform-tools and Anchor
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/solana
+            ~/.cache/solana
+            ~/.local/bin/anchor
+          key: solana-${{ runner.os }}-${{ env.SOLANA_VERSION }}-anchor-${{ env.ANCHOR_VERSION }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+
+      - name: Install Solana CLI (Agave) and Anchor CLI
+        run: |
+          if [ ! -x ~/.local/share/solana/install/active_release/bin/solana ]; then
+            curl -sSfL "https://release.anza.xyz/v${SOLANA_VERSION}/install" | sh
+          fi
+          if [ ! -x ~/.local/bin/anchor ]; then
+            mkdir -p ~/.local/bin
+            curl -sSfL -o ~/.local/bin/anchor \
+              "https://github.com/solana-foundation/anchor/releases/download/v${ANCHOR_VERSION}/anchor-${ANCHOR_VERSION}-x86_64-unknown-linux-gnu"
+            chmod +x ~/.local/bin/anchor
+          fi
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: solana --version && anchor --version
+      # Anchor.toml points the provider at ~/.config/solana/id.json; a throwaway key, never funded.
+      - run: solana-keygen new --no-bip39-passphrase --silent --outfile ~/.config/solana/id.json
+
+      - run: npm ci
+      - run: anchor build
+      - name: Committed IDL matches the build
+        run: |
+          diff <(jq -S . target/idl/clearmybill.json) <(jq -S . idl/clearmybill.json)
+          diff target/types/clearmybill.ts idl/clearmybill.ts
+      # The tests run the built .so in LiteSVM (in-process), so this is the same script
+      # `anchor test` runs, minus the local validator it would start and never use.
+      - run: npm test

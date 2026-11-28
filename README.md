@@ -7,6 +7,8 @@
 
 **Fundraise for a hospital bill. Every shilling goes straight to the hospital.**
 
+[![CI](https://github.com/CodeWithEugene/ClearMyBill/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeWithEugene/ClearMyBill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 ClearMyBill is an open-source web app on Solana. A family photographs a hospital bill, and Claude reads it and checks it. Anyone, in Kenya or abroad, can then chip in USDC. The money sits in an on-chain escrow that **can only pay that hospital's verified wallet**. If the hospital never confirms the bill, every donor gets a refund.
 
 Built for the **Dev3pack Global Hackathon** (27–29 Nov 2026), from the Nairobi build station.
@@ -89,6 +91,16 @@ Pollar gives donors who have never used crypto a way in: **Sign in with Google (
 ## Quick start
 
 See [server/README.md](server/README.md#run-locally) and [client/README.md](client/README.md#run-locally).
+
+## Running the tests
+
+Run each line from the repo root. CI runs all three, plus lint, type checks and the client build, on every push and pull request ([workflow](.github/workflows/ci.yml)).
+
+```bash
+cd server/api && npm ci && npm test                    # API (Vitest, Claude/Firecrawl/RPC stubbed)
+cd client && npm ci && npm test                        # client layout checks
+cd server && npm ci && anchor build && npm test        # Anchor program in LiteSVM
+```
 
 ## Hackathon tracks
 
