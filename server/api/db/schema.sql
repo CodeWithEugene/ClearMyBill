@@ -36,9 +36,10 @@ create table if not exists bills (
   patient_name_masked text not null,
   story               jsonb not null,
   red_flags           jsonb not null default '[]',
-  upload_id           uuid not null references uploads(id),
+  upload_id           uuid references uploads(id),  -- null when the bill was entered by hand
   created_at          timestamptz not null default now()
 );
+alter table bills alter column upload_id drop not null;  -- older databases; a no-op when already nullable
 create index if not exists bills_facility_idx on bills (facility, created_at desc);
 
 create table if not exists facility_checks (

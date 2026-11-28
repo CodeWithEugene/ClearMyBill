@@ -14,13 +14,15 @@ export type Deps = {
   now: () => Date;
   /** checksPerHour caps hospital checks per caller, to keep Firecrawl inside its free tier. */
   limits: { aiPerHour: number; checksPerHour?: number };
+  /** The only wallet allowed on /api/admin routes. Unset: admin routes are closed. */
+  adminWallet?: string;
 };
 
 const MAX_UPLOAD = 10 * 1024 * 1024;
 const MEDIA = new Set(["image/jpeg", "image/png", "application/pdf"]);
 const HOUR = 3_600_000;
 
-const fail = (c: Context, status: 400 | 401 | 404 | 409 | 413 | 415 | 429 | 502, code: string, message: string) =>
+const fail = (c: Context, status: 400 | 401 | 403 | 404 | 409 | 413 | 415 | 429 | 502, code: string, message: string) =>
   c.json({ error: { code, message } }, status);
 
 export function createApp(d: Deps) {
@@ -87,19 +89,21 @@ export function createApp(d: Deps) {
     const parsed = NewBill.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return fail(c, 400, "invalid", parsed.error.issues[0]?.message ?? "Invalid bill.");
     const b = parsed.data;
-    const upload = await d.store.getUpload(b.uploadId);
-    if (!upload || upload.wallet !== wallet) return fail(c, 404, "no_upload", "Upload the bill first.");
+    const upload = b.uploadId ? await d.store.getUpload(b.uploadId) : undefined;
+    if (b.uploadId && (!upload || upload.wallet !== wallet)) return fail(c, 404, "no_upload", "Upload the bill first.");
     const facility = (await d.store.listFacilities()).find((f) => f.pubkey === b.facility);
     if (!facility) return fail(c, 400, "unknown_hospital", "That hospital isn't in the ClearMyBill registry yet.");
 
     const hash = invoiceHash(facility.pubkey, b.invoiceNumber);
-    const { redFlags } = checkBill({ ...upload.bill, invoiceNumber: b.invoiceNumber, invoiceDate: b.invoiceDate, total: b.totalKes }, { today: d.now(), registryName: facility.name });
+    // Entered by hand: the typed fields are the reading. checkBill masks the name, so the full name is never saved.
+    const reading = upload?.bill ?? { facilityName: facility.name, patientName: b.patientName!, currency: "KES", lineItems: [] };
+    const { bill: checked, redFlags } = checkBill({ ...reading, invoiceNumber: b.invoiceNumber, invoiceDate: b.invoiceDate, total: b.totalKes }, { today: d.now(), registryName: facility.name });
     const targetUsdc = Math.round((b.totalKes / KES_PER_USDC) * 100) / 100;
     const id = randomUUID().replace(/-/g, "").slice(0, 10);
     const saved = await d.store.saveBill({
       id, invoiceHash: hash, requester: wallet, facility: facility.pubkey, invoiceNumber: normaliseInvoice(b.invoiceNumber),
       invoiceDate: b.invoiceDate, totalKes: b.totalKes, targetUsdc, kesPerUsdc: KES_PER_USDC,
-      patientNameMasked: upload.bill.patientName, story: b.story, redFlags, uploadId: upload.id, createdAt: d.now(),
+      patientNameMasked: checked.patientName, story: b.story, redFlags, uploadId: upload?.id, createdAt: d.now(),
     });
     if (!saved) return fail(c, 409, "duplicate", "This bill already has a fundraiser.");
     return c.json({ billId: id, invoiceHash: hash, targetUsdc, redFlags }, 201);
@@ -121,8 +125,16 @@ export function createApp(d: Deps) {
   app.post("/facilities/apply", async (c) => {
     const parsed = Application.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) return fail(c, 400, "invalid", parsed.error.issues[0]?.message ?? "Invalid application.");
-    await d.store.saveApplication(parsed.data);
+    await d.store.saveApplication({ ...parsed.data, createdAt: d.now() });
     return c.json({ ok: true }, 201);
+  });
+
+  app.get("/admin/applications", async (c) => {
+    const wallet = await signedIn(c);
+    if (!wallet) return fail(c, 401, "unauthorized", "Sign in with your wallet first.");
+    if (!d.adminWallet || wallet !== d.adminWallet) return fail(c, 403, "forbidden", "Admins only.");
+    const applications = await d.store.listApplications();
+    return c.json({ applications: applications.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })) });
   });
 
   app.post("/reports", async (c) => {
@@ -151,7 +163,9 @@ export function createApp(d: Deps) {
 
   app.get("/v1/bills", async (c) => {
     const limit = Math.min(Number(c.req.query("limit") ?? 20) || 20, 100);
-    const bills = await d.store.listBills({ facility: c.req.query("facility"), limit });
+    const requester = c.req.query("requester");
+    if (requester !== undefined && !solanaAddress.safeParse(requester).success) return fail(c, 400, "invalid", "requester must be a Solana address.");
+    const bills = await d.store.listBills({ facility: c.req.query("facility"), requester, limit });
     return c.json({ bills: await Promise.all(bills.map(publicBill)) });
   });
 
@@ -187,10 +201,12 @@ const Application = z.object({
 });
 const Report = z.object({ billId: z.string().min(1).max(40), reason: z.string().trim().min(3).max(1000) });
 const NewBill = z.object({
-  uploadId: z.string().uuid(),
+  uploadId: z.string().uuid().optional(),
+  manual: z.literal(true).optional(),
+  patientName: z.string().trim().min(2).max(120).optional(),
   facility: z.string().min(32).max(44),
   invoiceNumber: z.string().trim().min(1).max(64),
   invoiceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "invoiceDate must be YYYY-MM-DD"),
   totalKes: z.number().positive().max(100_000_000),
   story: z.object({ en: z.string().max(1200), sw: z.string().max(1200) }),
-});
+}).refine((b) => b.uploadId || (b.manual && b.patientName), "Send uploadId, or manual: true with patientName.");

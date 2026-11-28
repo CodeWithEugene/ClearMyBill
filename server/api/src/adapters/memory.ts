@@ -1,4 +1,5 @@
-import type { Bill, Evidence, Facility, Store, Upload } from "../ports.js";
+import { randomUUID } from "node:crypto";
+import type { Bill, Evidence, Facility, Store, StoredApplication, Upload } from "../ports.js";
 
 /**
  * In-memory Store for tests and local development.
@@ -10,7 +11,7 @@ export function memoryStore(): Store & { addFacility(f: Facility): void } {
   const hits = new Map<string, Date[]>();
   const uploads = new Map<string, Upload>();
   const bills = new Map<string, Bill>();
-  const applications: Record<string, string>[] = [];
+  const applications: StoredApplication[] = [];
   const reports: { billId: string; reason: string }[] = [];
   const checks = new Map<string, { evidence: Evidence[]; checkedAt: Date }>();
 
@@ -37,9 +38,10 @@ export function memoryStore(): Store & { addFacility(f: Facility): void } {
       return true;
     },
     getBill: async (id) => bills.get(id),
-    listBills: async ({ facility, limit }) =>
-      [...bills.values()].filter((b) => !facility || b.facility === facility).sort((a, b) => +b.createdAt - +a.createdAt).slice(0, limit),
-    saveApplication: async (a) => void applications.push(a),
+    listBills: async ({ facility, requester, limit }) =>
+      [...bills.values()].filter((b) => (!facility || b.facility === facility) && (!requester || b.requester === requester)).sort((a, b) => +b.createdAt - +a.createdAt).slice(0, limit),
+    saveApplication: async (a) => void applications.push({ id: randomUUID(), status: "pending", ...a }),
+    listApplications: async () => [...applications].sort((a, b) => +b.createdAt - +a.createdAt),
     saveReport: async (r) => void reports.push(r),
     getCheck: async (name) => checks.get(name),
     saveCheck: async (name, evidence, at) => void checks.set(name, { evidence, checkedAt: at }),

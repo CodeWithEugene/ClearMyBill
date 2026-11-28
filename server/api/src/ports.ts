@@ -19,9 +19,13 @@ export type Bill = {
   patientNameMasked: string;
   story: { en: string; sw: string };
   redFlags: string[];
-  uploadId: string;
+  /** Unset when the bill was entered by hand. */
+  uploadId?: string;
   createdAt: Date;
 };
+
+export type Application = { name: string; registryRef: string; county: string; contactEmail: string; payoutWallet: string };
+export type StoredApplication = Application & { id: string; status: "pending" | "approved" | "rejected"; createdAt: Date };
 
 export type Evidence = { source: string; url: string; match: string };
 
@@ -38,8 +42,10 @@ export interface Store {
   /** False if a bill with the same invoice hash already exists. */
   saveBill(b: Bill): Promise<boolean>;
   getBill(id: string): Promise<Bill | undefined>;
-  listBills(opts: { facility?: string; limit: number }): Promise<Bill[]>;
-  saveApplication(a: Record<string, string>): Promise<void>;
+  listBills(opts: { facility?: string; requester?: string; limit: number }): Promise<Bill[]>;
+  saveApplication(a: Application & { createdAt: Date }): Promise<void>;
+  /** Newest first. */
+  listApplications(): Promise<StoredApplication[]>;
   /** Cached public-register evidence for a normalised facility name. */
   getCheck(name: string): Promise<{ evidence: Evidence[]; checkedAt: Date } | undefined>;
   saveCheck(name: string, evidence: Evidence[], at: Date): Promise<void>;

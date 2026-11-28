@@ -18,6 +18,7 @@ export function appFromEnv(env: NodeJS.ProcessEnv = process.env) {
     registers,
     writer: claudeStoryWriter(),
     now: () => new Date(),
+    adminWallet: env.ADMIN_WALLET || undefined,
     limits: { aiPerHour: Number(env.AI_PER_HOUR ?? 10), checksPerHour: Number(env.CHECKS_PER_HOUR ?? 20) },
   });
 }

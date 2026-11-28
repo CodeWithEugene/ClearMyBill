@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import type { Bill, Evidence, Facility, Store } from "../ports.js";
+import type { Bill, Evidence, Facility, Store, StoredApplication } from "../ports.js";
 
 /** Production Store on Neon Postgres (db/schema.sql). Bill images live in a private bytea column. */
 export function neonStore(databaseUrl: string): Store {
@@ -11,7 +11,7 @@ export function neonStore(databaseUrl: string): Store {
     invoiceNumber: r.invoice_number as string, invoiceDate: new Date(r.invoice_date as string).toISOString().slice(0, 10),
     totalKes: Number(r.total_kes), targetUsdc: Number(r.target_usdc), kesPerUsdc: Number(r.kes_per_usdc),
     patientNameMasked: r.patient_name_masked as string, story: r.story as Bill["story"], redFlags: r.red_flags as string[],
-    uploadId: r.upload_id as string, createdAt: new Date(r.created_at as string),
+    uploadId: (r.upload_id as string | null) ?? undefined, createdAt: new Date(r.created_at as string),
   });
 
   return {
@@ -51,7 +51,7 @@ export function neonStore(databaseUrl: string): Store {
       const rows = await sql`insert into bills (id, invoice_hash, requester, facility, invoice_number, invoice_date, total_kes, target_usdc, kes_per_usdc,
           patient_name_masked, story, red_flags, upload_id, created_at)
         values (${b.id}, ${b.invoiceHash}, ${b.requester}, ${b.facility}, ${b.invoiceNumber}, ${b.invoiceDate}, ${b.totalKes}, ${b.targetUsdc}, ${b.kesPerUsdc},
-          ${b.patientNameMasked}, ${JSON.stringify(b.story)}::jsonb, ${JSON.stringify(b.redFlags)}::jsonb, ${b.uploadId}, ${b.createdAt.toISOString()})
+          ${b.patientNameMasked}, ${JSON.stringify(b.story)}::jsonb, ${JSON.stringify(b.redFlags)}::jsonb, ${b.uploadId ?? null}, ${b.createdAt.toISOString()})
         on conflict (invoice_hash) do nothing returning id`;
       return (rows as unknown[]).length === 1;
     },
@@ -59,15 +59,22 @@ export function neonStore(databaseUrl: string): Store {
       const rows = (await sql`select * from bills where id = ${id}`) as Record<string, unknown>[];
       return rows[0] ? toBill(rows[0]) : undefined;
     },
-    async listBills({ facility, limit }) {
-      const rows = (facility
-        ? await sql`select * from bills where facility = ${facility} order by created_at desc limit ${limit}`
-        : await sql`select * from bills order by created_at desc limit ${limit}`) as Record<string, unknown>[];
+    async listBills({ facility = null, requester = null, limit }) {
+      const rows = (await sql`select * from bills
+        where (${facility}::text is null or facility = ${facility}) and (${requester}::text is null or requester = ${requester})
+        order by created_at desc limit ${limit}`) as Record<string, unknown>[];
       return rows.map(toBill);
     },
     async saveApplication(a) {
-      await sql`insert into facility_applications (name, registry_ref, county, contact_email, payout_wallet)
-        values (${a.name}, ${a.registryRef}, ${a.county}, ${a.contactEmail}, ${a.payoutWallet})`;
+      await sql`insert into facility_applications (name, registry_ref, county, contact_email, payout_wallet, created_at)
+        values (${a.name}, ${a.registryRef}, ${a.county}, ${a.contactEmail}, ${a.payoutWallet}, ${a.createdAt.toISOString()})`;
+    },
+    async listApplications() {
+      const rows = (await sql`select * from facility_applications order by created_at desc`) as Record<string, string>[];
+      return rows.map((r) => ({
+        id: r.id!, name: r.name!, registryRef: r.registry_ref!, county: r.county!, contactEmail: r.contact_email!,
+        payoutWallet: r.payout_wallet!, status: r.status as StoredApplication["status"], createdAt: new Date(r.created_at!),
+      }));
     },
     async saveReport(r) {
       await sql`insert into reports (bill_id, reason) values (${r.billId}, ${r.reason})`;

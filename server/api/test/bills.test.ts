@@ -89,6 +89,30 @@ describe("POST /api/bills", () => {
   });
 });
 
+describe("POST /api/bills entered by hand", () => {
+  const manual = { manual: true, patientName: "Joseph Kamau", facility: FACILITY, invoiceNumber: "UCH-2026-018442", invoiceDate: "2026-01-05", totalKes: 382450,
+    story: { en: "Dad needs surgery.", sw: "Baba anahitaji upasuaji." } };
+
+  it("saves a bill without an upload, masks the patient's name, and checks the typed fields", async () => {
+    const { app } = setup();
+    const w = wallet();
+    const res = await app.request("/api/bills", json(manual, await w.auth(app)));
+    expect(res.status).toBe(201);
+    const { billId, redFlags } = (await res.json()) as { billId: string; redFlags: string[] };
+    expect(redFlags).toEqual(["The invoice is more than 90 days old"]);
+    const pub = await (await app.request(`/api/v1/bills/${billId}`)).json();
+    expect(pub).toMatchObject({ patientNameMasked: "J*** K***", totalKes: 382450 });
+    expect(JSON.stringify(pub)).not.toContain("Joseph");
+  });
+
+  it("needs the patient's name", async () => {
+    const { app } = setup();
+    const w = wallet();
+    const { patientName: _, ...noName } = manual;
+    expect((await app.request("/api/bills", json(noName, await w.auth(app)))).status).toBe(400);
+  });
+});
+
 describe("public API", () => {
   it("shows a bill without the upload, the bill image or the patient's name", async () => {
     const { app } = setup();
@@ -108,5 +132,16 @@ describe("public API", () => {
     expect((await app.request("/api/v1/bills/nope")).status).toBe(404);
     expect(await (await app.request("/api/v1/bills")).json()).toEqual({ bills: [] });
     expect(await (await app.request("/api/v1/facilities")).json()).toMatchObject({ facilities: [{ name: "Uhai Community Hospital", pubkey: FACILITY }] });
+  });
+
+  it("filters bills by requester wallet, and rejects a value that isn't a Solana address", async () => {
+    const { app } = setup();
+    const a = wallet(), b = wallet();
+    await app.request("/api/bills", json(newBill(await uploaded(app, a)), await a.auth(app)));
+    await app.request("/api/bills", json({ ...newBill(await uploaded(app, b)), invoiceNumber: "UCH-2026-000001" }, await b.auth(app)));
+    const res = await app.request(`/api/v1/bills?requester=${a.pubkey}`);
+    const { bills } = (await res.json()) as { bills: { requester: string }[] };
+    expect(bills.map((x) => x.requester)).toEqual([a.pubkey]);
+    expect((await app.request("/api/v1/bills?requester=not-a-wallet")).status).toBe(400);
   });
 });
