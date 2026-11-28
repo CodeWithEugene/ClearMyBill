@@ -46,7 +46,7 @@ The only key the server holds is the **admin key**, which can register and switc
 | What | Where |
 |---|---|
 | Domain | **https://clearmybill.codewitheugene.top** |
-| DNS | Cloudflare (`codewitheugene.top` zone): `clearmybill` CNAME to `cname.vercel-dns.com`, **DNS only (grey cloud)** so Vercel issues the certificate |
+| DNS | Cloudflare (`codewitheugene.top` zone). The zone's existing wildcard record already routes `clearmybill` to Vercel, and Vercel verified the domain on 2026-11-28. Optional: a dedicated `clearmybill` CNAME to `7ca9c0ab848d42f9.vercel-dns-016.com`, DNS only, as Halisi uses. |
 | Client | Vercel project `clearmybill`, root directory `client/`. Marketing and app served from `/`. |
 | API | Vercel project `clearmybill-api`, root directory `server/api/`. The client rewrites `/api/*` to it, so the browser sees one origin and needs no CORS. |
 | Program | Solana devnet |

@@ -12,7 +12,7 @@ Short records of choices that shape the build. Add new ones at the bottom. Don't
 ## D2. One domain, two Vercel projects
 
 **Date:** 2026-11-28
-**Decision:** Serve everything from `clearmybill.codewitheugene.top`. The client (Vercel project `clearmybill`, root `client/`) rewrites `/api/*` to the API (Vercel project `clearmybill-api`, root `server/api/`). DNS is a Cloudflare CNAME, DNS only.
+**Decision:** Serve everything from `clearmybill.codewitheugene.top`. The client (Vercel project `clearmybill`, root `client/`) rewrites `/api/*` to the API (Vercel project `clearmybill-api`, root `server/api/`). DNS is Cloudflare; the zone's wildcard record already routes the subdomain to Vercel.
 **Why:** One origin means no CORS and one link to share. Separate projects keep `client/` and `server/` independent, as the repo layout intends.
 
 ## D3. The program holds the money; the API holds none
