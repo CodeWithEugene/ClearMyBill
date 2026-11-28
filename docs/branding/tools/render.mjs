@@ -23,10 +23,17 @@ const jobs = [
   // Navbar / footer size: lighter files, sharp up to ~48px tall on 2x screens.
   ['anim-nav-light', 'lockup', 'light', 120, true],
   ['anim-nav-dark', 'lockup', 'dark', 120, true],
+  // Looping versions (hold the assembled logo, then rebuild): navbar, footer, README.
+  ['loop-nav-light', 'lockup', 'light', 120, 2.5],
+  ['loop-nav-dark', 'lockup', 'dark', 120, 2.5],
+  ['loop-lockup-light', 'lockup', 'light', 300, 2.5],
+  ['loop-lockup-dark', 'lockup', 'dark', 300, 2.5],
 ];
+const only = process.env.ONLY; // e.g. ONLY=loop- renders just the jobs whose name starts with it
 
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu'] });
 for (const [name, view, theme, size, animate] of jobs) {
+  if (only && !name.startsWith(only)) continue;
   const ctx = await browser.newContext({ viewport: { width: size * 4, height: size * 1.5 }, deviceScaleFactor: 1, colorScheme: theme });
   const p = await ctx.newPage();
   p.on('pageerror', e => console.error(name, 'pageerror:', e.message));
@@ -40,7 +47,8 @@ for (const [name, view, theme, size, animate] of jobs) {
   } else {
     const dir = path.join(out, name);
     mkdirSync(dir, { recursive: true });
-    const total = Math.ceil((await p.evaluate(() => window.logo.duration) + 0.6) * FPS); // hold the end pose
+    const hold = animate === true ? 0.6 : animate; // seconds to hold the end pose
+    const total = Math.ceil((await p.evaluate(() => window.logo.duration) + hold) * FPS);
     for (let i = 0; i < total; i++) {
       await p.evaluate(t => window.logo.draw(Math.min(t, window.logo.duration)), i / FPS);
       await el.screenshot({ path: path.join(dir, `${String(i).padStart(4, '0')}.png`), omitBackground: true });
@@ -49,6 +57,7 @@ for (const [name, view, theme, size, animate] of jobs) {
   console.log('rendered', name);
   await ctx.close();
 }
+if (!only) {
 // Flat SVG marks rasterised for favicon.ico (tiny sizes stay crisp as flat vectors).
 for (const [file, size] of [['clearmybill-mark-small.svg', 16], ['clearmybill-mark-small.svg', 32], ['clearmybill-mark.svg', 48]]) {
   const ctx = await browser.newContext({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
@@ -57,5 +66,6 @@ for (const [file, size] of [['clearmybill-mark-small.svg', 16], ['clearmybill-ma
   await p.waitForTimeout(200);
   await p.screenshot({ path: path.join(out, `ico-${size}.png`), omitBackground: true });
   await ctx.close();
+}
 }
 await browser.close();

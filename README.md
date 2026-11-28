@@ -1,4 +1,9 @@
-# ClearMyBill
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/logo/animated/clearmybill-lockup-loop-dark.webp">
+  <img src="docs/branding/logo/animated/clearmybill-lockup-loop-light.webp" alt="ClearMyBill" height="120">
+</picture>
 
 **Fundraise for a hospital bill. Every shilling goes straight to the hospital.**
 
@@ -6,7 +11,11 @@ ClearMyBill is an open-source web app on Solana. A family photographs a hospital
 
 Built for the **Dev3pack Global Hackathon** (27–29 Nov 2026), from the Nairobi build station.
 
-> **Status:** design complete, build in progress. Everything in this repository was written during the hackathon.
+**Status:** design complete, build in progress. Everything in this repository was written during the hackathon.
+
+[Website](https://clearmybill.codewitheugene.top) · [Docs](docs/README.md) · [Brand](docs/branding/README.md)
+
+</div>
 
 ## The problem
 

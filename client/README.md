@@ -8,7 +8,7 @@ One Next.js app serves three things on one domain:
 
 It's a **mobile-first web app, not a native app**. Families and donors arrive from a WhatsApp link on their phones, and a link that opens straight away beats an app install. Why: [docs/decisions.md](../docs/decisions.md).
 
-> **Status:** not scaffolded yet. This README is the spec the code will follow. Page-by-page content: [docs/product/marketing-site.md](../docs/product/marketing-site.md) and [docs/product/app-screens.md](../docs/product/app-screens.md).
+> **Status:** marketing site, sign-in and sign-up pages built (static). App screens and wallet sign-in come next. Page-by-page content: [docs/product/marketing-site.md](../docs/product/marketing-site.md) and [docs/product/app-screens.md](../docs/product/app-screens.md).
 
 ## Requirements
 
@@ -29,7 +29,7 @@ It's a **mobile-first web app, not a native app**. Families and donors arrive fr
 
 | Concern | Choice |
 |---|---|
-| Framework | Next.js (App Router), TypeScript |
+| Framework | Next.js 16 (App Router, Cache Components), TypeScript |
 | Styling | Tailwind CSS |
 | Wallets | Pollar (`@pollar/react`, Google sign-in) and Wallet Standard wallets (Phantom, Solflare) |
 | Solana | Program client generated from the Anchor IDL |
@@ -52,7 +52,9 @@ It's a **mobile-first web app, not a native app**. Families and donors arrive fr
 | `/trust` | Security and privacy: what's on-chain, what isn't, who can move money |
 | `/faq` | Questions from families, donors and hospitals |
 | `/about` | The story, the team, the hackathon |
-| `/privacy`, `/terms` | Legal pages |
+| `/privacy`, `/terms` | Legal pages (terms include image credits) |
+| `/sign-in`, `/sign-up` | Google (Pollar), email, Phantom or Solflare; sign-up asks family, donor or hospital |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt` | SEO and answer-engine files, generated from `lib/site.ts` |
 
 **App**
 
@@ -89,8 +91,6 @@ client/
 - Marketing pages are statically rendered. The transparency page reads live chain data.
 
 ## Run locally
-
-Not available until the scaffold lands. The planned commands:
 
 ```bash
 cd client && npm install && npm run dev

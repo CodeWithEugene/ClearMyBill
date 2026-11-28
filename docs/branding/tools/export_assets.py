@@ -50,7 +50,7 @@ for theme in ("light", "dark"):
 
 
 # ---------------------------------------------------------------- animations
-def animation(name, out_base):
+def animation(name, out_base, loop=1):
     frames = sorted((FR / name).glob("*.png"))
     ims = [Image.open(f).convert("RGBA") for f in frames]
     boxes = [b for b in (alpha_box(i) for i in ims) if b]
@@ -63,7 +63,7 @@ def animation(name, out_base):
     ims = [i.crop((x0, y0, x1, y1)) for i in ims]
     # Animated WebP: plays once and holds the final pose (loop=1). Works in every current browser.
     ims[0].save(out_base.with_suffix(".webp"), save_all=True, append_images=ims[1:],
-                duration=1000 // 30, loop=1, quality=86, method=6, minimize_size=True)
+                duration=1000 // 30, loop=loop, quality=86, method=6, minimize_size=True)
     with tempfile.TemporaryDirectory() as tmp:
         for k, im in enumerate(ims):
             im.save(Path(tmp) / f"{k:04d}.png")
@@ -84,6 +84,9 @@ for theme in ("light", "dark"):
     animation(f"anim-mark-{theme}", ANIM / f"clearmybill-mark-intro-{theme}")
     animation(f"anim-lockup-{theme}", ANIM / f"clearmybill-lockup-intro-{theme}")
     animation(f"anim-nav-{theme}", ANIM / f"clearmybill-nav-{theme}")
+    # loop=0 repeats forever: navbar, footer, README
+    animation(f"loop-nav-{theme}", ANIM / f"clearmybill-nav-loop-{theme}", loop=0)
+    animation(f"loop-lockup-{theme}", ANIM / f"clearmybill-lockup-loop-{theme}", loop=0)
 
 # ---------------------------------------------------------------- favicons and app icons
 mark3d = Image.open(PNG / "clearmybill-mark-3d-light.png")
