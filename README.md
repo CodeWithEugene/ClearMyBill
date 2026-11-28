@@ -63,9 +63,28 @@ docs/     product, architecture, AI, security, build plan and hackathon docs
 | What | Where |
 |---|---|
 | Program (devnet) | [`EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq`](https://explorer.solana.com/address/EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq?cluster=devnet) |
-| Web app | https://clearmybill.codewitheugene.top (goes live with the first client deploy) |
-| API | https://clearmybill.codewitheugene.top/api |
+| Web app | https://clearmybill.codewitheugene.top |
+| API | https://clearmybill.codewitheugene.top/api (public read-only routes under `/api/v1`) |
+| Demo hospitals (devnet) | Uhai Community Hospital `7aCMZgZKn36Q81zqT5xKNS3RL4NpjraG4qsBU62dDZmk`, Baraka Mission Hospital `5A4n8QafMG9F7SD2LRoWh6fqNovACrnTuRg5ffaneyWE` (fictional) |
 | Demo video | `TBD` (under 2 minutes) |
+
+## For judges: try it in three minutes
+
+1. Install Phantom or Solflare and switch it to **devnet**. Get devnet SOL from faucet.solana.com and devnet USDC from faucet.circle.com.
+2. Open https://clearmybill.codewitheugene.top/transparency to see the verified hospitals and live totals read from the program.
+3. Open a demo bill from the transparency page, press **Give**, and approve the transaction. The activity feed links every gift to Solana Explorer.
+4. To start your own fundraiser, go to **Start a fundraiser**, upload any bill photo (Claude reads it and flags problems), pick a hospital and publish.
+5. Read the money rules yourself: [server/programs/clearmybill](server/programs/clearmybill) and [docs/architecture/solana-program.md](docs/architecture/solana-program.md). Funds can only leave a bill's vault through `release` (to the hospital's payout account) or `claim_refund` (to the original donor).
+
+The public API needs no key: `curl https://clearmybill.codewitheugene.top/api/v1/stats`.
+
+## How Pollar is integrated
+
+Pollar gives donors who have never used crypto a way in: **Sign in with Google (or email)** creates a Solana wallet for them, with no seed phrase.
+
+- `client/lib/wallet.tsx` mounts `PollarProvider` from `@pollar/react` with the test-mode publishable key (`NEXT_PUBLIC_POLLAR_PUBLISHABLE_KEY`, Solana devnet) and exposes one `useSession()` hook that covers both Pollar and Wallet Standard wallets.
+- `client/components/AuthPanel.tsx` runs Pollar's Google and email sign-in on `/sign-in` and `/sign-up`, then routes the person by role (family, donor or hospital).
+- **What we found:** in `@pollar/core` 0.12.0, wallets Pollar holds can sign Solana SOL and SPL **transfers**, but not arbitrary program instructions or messages. So ClearMyBill uses Pollar for identity and wallet creation, and asks for Phantom or Solflare when a transaction must call our program (`create_bill`, `contribute`, `confirm_bill`, `release`). The screens explain why. Details: [client/README.md](client/README.md#wallets).
 
 ## Quick start
 
