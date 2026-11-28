@@ -58,7 +58,7 @@ Dev3pack Build Station (Nairobi)
 - **Kiswahili homepage** at `/sw`, with hreflang so search engines pair it with the English page.
 - **Sourced problem statement:** 15 verified sources in `docs/product/problem.md` (High Court rulings on detaining patients and bodies, FinAccess 2024, CBK remittances, SHA claims).
 - **Live transparency:** totals held, released and refunded are read from the program's accounts on devnet, not from our database.
-- **Quality:** 58 API tests, 23 program tests, client tests; one command runs every check locally (`scripts/check.sh`). Security review of the program in `docs/architecture/program-security-review.md`.
+- **Quality:** 58 API tests, 24 program tests, client tests; one command runs every check locally (`scripts/check.sh`). Security review of the program in `docs/architecture/program-security-review.md`.
 - **Founder fit:** built by Eugene Mutembei, Assistant Research and Technical Officer at AHADI and CTO of MediBora (award-winning AI maternal health), who also built MediTrust, a health-financing gateway on openIMIS.
 
 ### Partner tracks to tick

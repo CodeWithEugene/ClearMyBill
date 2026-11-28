@@ -5,7 +5,7 @@ Everything that runs off the user's device:
 - **`programs/clearmybill/`**: the Anchor program (Rust) that holds bill escrows on Solana. This is the source of truth for money.
 - **`api/`**: the HTTP API (TypeScript, Hono). It handles AI bill reading, hospital verification, off-chain metadata and the public developer API. **The API never holds or moves funds.**
 
-> **Status:** the API is built (29 tests) and live at https://clearmybill-api.vercel.app/api, proxied by the site at `/api`. The Anchor program is deployed on devnet at `EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq` (23 tests). Design detail: [docs/architecture/](../docs/architecture/README.md).
+> **Status:** the API (58 tests) is live at https://clearmybill-api.vercel.app/api and proxied by the site at `/api`. The Anchor program (24 tests) is deployed on devnet at `EdW819gsRvpXcGXN4wyTZuMqL47uUqxBuEm9cH4NHQq`; see the [security review](../docs/architecture/program-security-review.md). Design detail: [docs/architecture/](../docs/architecture/README.md).
 
 ## Requirements
 
