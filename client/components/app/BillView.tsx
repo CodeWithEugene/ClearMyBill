@@ -216,7 +216,7 @@ function ReportLink({ billId }: { billId: string }) {
           setState("sending");
           try { await api.report(billId, String(new FormData(e.currentTarget).get("reason"))); setState("sent"); } catch (err) { setState(errorText(err)); }
         }}>
-          <h1 id={id} className="text-[26px]">Report this fundraiser</h1>
+          <h2 id={id} className="text-[26px]">Report this fundraiser</h2>
           {state === "sent" ? <Notice tone="success" live>Thanks. We&apos;ll look into it.</Notice> : (<>
             <p className="text-muted">Tell us what&apos;s wrong. Reports go to the ClearMyBill team, not the family.</p>
             <label className="label" htmlFor={`${id}-r`}>What&apos;s wrong?</label>

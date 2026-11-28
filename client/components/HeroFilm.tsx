@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** The looping, silent hero film. Starts paused for visitors who prefer reduced motion. */
+/** The looping, silent hero film. Starts paused for visitors who prefer reduced motion or chose "Pause animations". */
 export function HeroFilm() {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(true);
@@ -10,7 +10,7 @@ export function HeroFilm() {
   useEffect(() => {
     const v = ref.current!;
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const want = () => mq.matches;
+    const want = () => mq.matches || document.documentElement.dataset.a11yMotion === "paused";
     const set = (p: boolean) => {
       setPaused(p);
       if (p) v.pause();
@@ -19,7 +19,8 @@ export function HeroFilm() {
     set(want());
     const onChange = () => set(want());
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    window.addEventListener("cmb-a11y", onChange); // fired by AccessibilityPanel
+    return () => { mq.removeEventListener("change", onChange); window.removeEventListener("cmb-a11y", onChange); };
   }, []);
 
   const toggle = () => {

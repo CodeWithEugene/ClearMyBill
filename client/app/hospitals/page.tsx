@@ -25,7 +25,7 @@ export default function Hospitals() {
               <Link href="/developers" className="btn btn-ghost">Technical details</Link>
             </div>
           </div>
-          <div className="rounded-[var(--radius-l)] bg-canvas p-6 text-text">
+          <div className="edge-dark rounded-[var(--radius-l)] bg-canvas p-6 text-text">
             <div className="flex items-center justify-between">
               <b>{DEMO.hospital}</b>
               <span className="chip chip-soft">Hospital console</span>

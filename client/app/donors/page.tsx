@@ -49,7 +49,7 @@ export default function Donors() {
           <ul className="grid gap-3">
             {[["Brian", "Doha", "120.00"], ["Amina", "London", "50.00"], ["Otieno", "Atlanta", "75.00"], ["Grace", "Kisumu", "10.00"]].map(([n, c, a]) => (
               <li key={n} className="flex items-center justify-between rounded-[var(--radius-m)] bg-white/10 px-5 py-4">
-                <span><b>{n}</b> <span className="text-[#C9C5FF]">· {c}</span></span>
+                <span><b>{n}</b> <span className="text-[#E3E1FF]">· {c}</span></span>
                 <span className="num font-extrabold text-lime">+{a} USDC</span>
               </li>
             ))}

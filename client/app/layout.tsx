@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FloatingTools } from "@/components/FloatingTools";
 import { PREPAINT } from "@/components/ThemeToggle";
 import { JsonLd, orgSchema, websiteSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <FloatingTools />
       </body>
     </html>
   );

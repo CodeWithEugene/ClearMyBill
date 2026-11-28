@@ -45,7 +45,7 @@ export function TxDialog({ label, title, description, build, onDone, children, d
       </button>
       <Sheet ref={ref} labelledBy={titleId}>
         <div className="grid gap-5 p-6 sm:p-8">
-          <h1 id={titleId} className="text-[26px]">{title}</h1>
+          <h2 id={titleId} className="text-[26px]">{title}</h2>
           {children}
           <div className="text-[17px]">{description}</div>
           {!s.canSign ? <WalletChoices signerOnly /> : state.phase === "done" ? (

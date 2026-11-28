@@ -9,9 +9,9 @@ export function Logo({ height = 40, variant = "auto", priority = false }: { heig
   const img = (theme: "light" | "dark") => (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element -- animated WebP; next/image would freeze it */}
-      <img className="logo-anim" src={`/brand/clearmybill-nav-loop-${theme}.webp`} alt="" width={290} height={128} loading={loading} decoding="async" fetchPriority={priority ? "high" : "auto"} />
+      <img className="logo-anim" src={`/brand/clearmybill-nav-loop-${theme}.webp`} alt="" width={378} height={128} loading={loading} decoding="async" fetchPriority={priority ? "high" : "auto"} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="logo-still" src={`/brand/clearmybill-nav-${theme}-poster.png`} alt="" width={290} height={128} loading="lazy" decoding="async" />
+      <img className="logo-still" src={`/brand/clearmybill-nav-${theme}-poster.png`} alt="" width={378} height={128} loading="lazy" decoding="async" />
     </>
   );
   return (

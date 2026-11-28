@@ -2,11 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 
-type Theme = "system" | "light" | "dark";
+export type Theme = "system" | "light" | "dark";
 const NEXT: Record<Theme, Theme> = { system: "light", light: "dark", dark: "system" };
 const LABEL: Record<Theme, string> = { system: "System theme", light: "Light theme", dark: "Dark theme" };
 
-function read(): Theme {
+export function read(): Theme {
   try {
     const t = localStorage.getItem("cmb-theme");
     return t === "light" || t === "dark" ? t : "system";
@@ -26,7 +26,7 @@ export function applyTheme(t: Theme) {
   window.dispatchEvent(new Event("cmb-theme"));
 }
 
-const subscribe = (cb: () => void) => {
+export const subscribe = (cb: () => void) => {
   window.addEventListener("cmb-theme", cb);
   window.addEventListener("storage", cb);
   return () => { window.removeEventListener("cmb-theme", cb); window.removeEventListener("storage", cb); };
@@ -52,5 +52,7 @@ export function ThemeToggle() {
   );
 }
 
-/** Runs before paint (inlined in <head>) so a saved theme never flashes. */
-export const PREPAINT = `try{var t=localStorage.getItem("cmb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+/** Runs before paint (inlined in <head>) so a saved theme and accessibility settings never flash. */
+export const PREPAINT = `try{var t=localStorage.getItem("cmb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`
+  // Accessibility panel settings (AccessibilityPanel.tsx): {text, contrast, motion, links, font} → data-a11y-* on <html>
+  + `try{var a=JSON.parse(localStorage.getItem("cmb-a11y")||"{}"),d=document.documentElement.dataset;for(var k in a)if(/^(text|contrast|motion|links|font)$/.test(k)&&typeof a[k]==="string")d["a11y"+k[0].toUpperCase()+k.slice(1)]=a[k]}catch(e){}`;
