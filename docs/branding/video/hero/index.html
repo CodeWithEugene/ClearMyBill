@@ -51,7 +51,7 @@
       .rl b { font-weight: 800; }
       .mono { font-family: "JetBrains Mono", monospace; font-weight: 600; letter-spacing: -0.02em; }
       .rlink { margin-top: 10px; font-weight: 800; font-size: 24px; color: var(--indigo); }
-      .stamp { position: absolute; width: 172px; height: 172px; border-radius: 999px; background: var(--lime); color: var(--ink); border: 6px solid var(--ink); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 27px; line-height: 1.05; letter-spacing: -0.02em; }
+      .stamp { position: absolute; width: 172px; height: 172px; border-radius: 999px; background: var(--indigo); color: #fff; border: 6px solid #fff; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 27px; line-height: 1.05; letter-spacing: -0.02em; }
 
       /* E: the logo, rebuilt flat from the brand geometry */
       .tag { font-weight: 800; font-size: 48px; letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
@@ -60,11 +60,11 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow>
-      <!-- Grounds: solid Indigo (A, E), Lime (B), Ink (C), Paper (D). Each flood opens from an object on screen. -->
+      <!-- Grounds: solid Indigo (A, C, E) and Lime (B, D), never the site's white or Ink backgrounds. Each flood opens from an object on screen. -->
       <div id="ground" class="clip layer" data-start="0" data-duration="18" data-track-index="0" style="overflow: hidden; background: var(--indigo)">
         <div id="flood-lime" class="layer" style="background: var(--lime); opacity: 0"></div>
-        <div id="flood-ink" class="layer" style="background: var(--ink); opacity: 0"></div>
-        <div id="flood-paper" class="layer" style="background: var(--paper); opacity: 0"></div>
+        <div id="flood-indigo-c" class="layer" style="background: var(--indigo); opacity: 0"></div>
+        <div id="flood-lime-d" class="layer" style="background: var(--lime); opacity: 0"></div>
         <div id="flood-indigo" class="layer" style="background: var(--indigo); opacity: 0"></div>
       </div>
 
@@ -112,7 +112,7 @@
         </div>
       </div>
 
-      <!-- C 7.2–11.0 Ink: everyone chips in. Donor chips fly in; S4, then S3 fills to 100%. -->
+      <!-- C 7.2–11.0 Indigo: everyone chips in. Donor chips fly in; S4, then S3 fills to 100%. -->
       <div id="beat-c" class="clip layer" data-start="7.2" data-duration="4.0" data-track-index="3">
         <div class="abs" style="left: 250px; top: 384px; color: #fff">
           <div class="t"><span id="c-w1">Everyone</span><br /><span id="c-w2">chips</span> <span id="c-w3">in.</span></div>
@@ -139,7 +139,7 @@
         <div id="c-d6" class="donor" style="left: 1560px; top: 880px"><span class="av" style="background: var(--ink); font-size: 22px">+37</span><span><div class="nm">37 others</div><div class="ct">42 donors in all</div></span></div>
       </div>
 
-      <!-- D 10.9–14.6 Paper: paid straight to the hospital. S5 release, the S6 receipt carries out, the stamp lands. -->
+      <!-- D 10.9–14.6 Lime: paid straight to the hospital. S5 release, the S6 receipt carries out, the stamp lands. -->
       <div id="beat-d" class="clip layer" data-start="10.9" data-duration="4.0" data-track-index="4">
         <div class="abs" style="left: 110px; top: 360px; color: var(--ink)">
           <div class="t"><span id="d-w1">Paid</span> <span id="d-w2">straight</span><br /><span id="d-w3">to</span> <span id="d-w4">the</span> <span id="d-w5">hospital.</span></div>
@@ -228,7 +228,7 @@
       gsap.set(["#e-bill", "#e-cv", "#e-cl", "#e-cr", "#e-tick", "#e-mark"], { transformOrigin: "50% 50%" });
       gsap.set(letterEls, { transformOrigin: "50% 100%" });
       // Closed floods sit at opacity 0 (checkers ignore clip-path).
-      tl.set(["#flood-lime", "#flood-ink", "#flood-paper", "#flood-indigo"], { opacity: 0 }, 0);
+      tl.set(["#flood-lime", "#flood-indigo-c", "#flood-lime-d", "#flood-indigo"], { opacity: 0 }, 0);
 
       // A 0–3.6
       rise("#a-phone", 0.15);
@@ -244,7 +244,7 @@
       out(["#a-phone", "#a-chip"], 3.5);
 
       // B 3.4–7.3
-      rise("#b-phone", 3.55);
+      rise("#b-phone", 3.72);
       words(["#b-w1", "#b-w2", "#b-w3"], 3.75);
       sub("#b-sub", 4.15);
       tl.fromTo("#b-lock", { opacity: 0, y: -240 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 4.55);
@@ -252,12 +252,12 @@
       tl.fromTo("#b-lock", { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 5.2);
       fade("#b-s3c", 5.6, 0.25);
       out(["#b-w1", "#b-w2", "#b-w3", "#b-sub"], 6.85);
-      flood("#flood-ink", 1560, 273, 7.05);
+      flood("#flood-indigo-c", 1560, 273, 7.05);
       out("#b-phone", 7.15);
       tl.set("#flood-lime", { opacity: 0 }, 7.55);
 
       // C 7.2–11.0
-      rise("#c-phone", 7.3);
+      rise("#c-phone", 7.4);
       words(["#c-w1", "#c-w2", "#c-w3"], 7.55);
       sub("#c-sub", 8.05);
       // donor chips: fly in from the nearer edge, pause beside the phone, then drop into it
@@ -281,12 +281,12 @@
       tl.fromTo("#c-fill", { width: 0 }, { width: 325, duration: 1.8, ease: "power1.inOut" }, 8.6);
       wipe(["#c-m1", "#c-m2", "#c-m3"], 8.9, 0.4);
       out(["#c-w1", "#c-w2", "#c-w3", "#c-sub"], 10.6);
-      flood("#flood-paper", 1605, 524, 10.85);
+      flood("#flood-lime-d", 1605, 524, 10.85);
       out("#c-phone", 10.95);
-      tl.set("#flood-ink", { opacity: 0 }, 11.35);
+      tl.set("#flood-indigo-c", { opacity: 0 }, 11.35);
 
       // D 10.9–14.6
-      rise("#d-phone", 11.0);
+      rise("#d-phone", 11.18);
       words(["#d-w1", "#d-w2", "#d-w3", "#d-w4", "#d-w5"], 11.2);
       sub("#d-sub", 11.6);
       tl.fromTo("#d-press", { opacity: 0 }, { opacity: 0.28, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 11.85);
@@ -297,7 +297,7 @@
       out(["#d-w1", "#d-w2", "#d-w3", "#d-w4", "#d-w5", "#d-sub"], 14.25);
       flood("#flood-indigo", 1794, 206, 14.45);
       out(["#d-phone", "#d-receipt"], 14.6);
-      tl.set(["#flood-paper"], { opacity: 0 }, 14.95);
+      tl.set(["#flood-lime-d"], { opacity: 0 }, 14.95);
 
       // E 14.5–18.0: bill spins in, the cross arrives in three parts and locks, the white tick stamps, letters drop, the highlighter grows behind "Clear"
       tl.fromTo("#e-bill", { opacity: 0, scale: 0.55, rotation: -18, x: -90 }, { opacity: 1, scale: 1, rotation: 0, x: 0, duration: 0.7, ease: E }, 14.6);
