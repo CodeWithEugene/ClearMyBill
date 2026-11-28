@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Founder } from "@/components/Founder";
 import { JsonLd, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -24,7 +25,8 @@ export default function About() {
         <div className="wrap grid-2 !items-start">
           <div className="prose-page">
             <h2 className="!mt-0">Why we built it</h2>
-            <p>A medical fundraiser runs on trust. Donors give to a phone number and hope. Honest families have to convince every group chat that they&apos;re honest. Relatives abroad lose part of every gift to fees. And the people running fake fundraisers make everyone more suspicious.</p>
+            <p>A medical fundraiser runs on trust. Donors give to a phone number and hope. Honest families have to convince every group chat that they&apos;re honest. Relatives abroad send money with no way to see it reach the ward. And the people running fake fundraisers make everyone more suspicious.</p>
+            <p>None of this is new. In 2015 the High Court ruled that Pumwani Maternity Hospital unlawfully detained two mothers who couldn&apos;t pay (<a href="https://www.globalhealthrights.org/wp-content/uploads/2016/03/Petition-No.-562-2.pdf" rel="noopener">judgment</a>). Fake appeals with stolen photos of sick people have been exposed in Kenyan Facebook groups (<a href="https://nation.africa/kenya/news/how-fraudsters-exploit-the-sick-to-make-money-163630" rel="noopener">Daily Nation</a>). And Kenyans abroad sent home US$5.04 billion in 2025 (<a href="https://www.centralbank.go.ke/diaspora-remittances/" rel="noopener">Central Bank of Kenya</a>).</p>
             <p>Stablecoins and programmable escrows let us take trust out of the equation. If the code only allows money to reach the hospital, nobody has to be believed.</p>
             <h2>What it is today</h2>
             <p>ClearMyBill is a prototype built during the Dev3pack Global Hackathon (27–29 November 2026) from the Nairobi build station. It runs on Solana devnet, so no real money moves yet. Everything is open source.</p>
@@ -44,6 +46,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <Founder />
     </>
   );
 }

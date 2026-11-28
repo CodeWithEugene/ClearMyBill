@@ -21,7 +21,7 @@ Built for the **Dev3pack Global Hackathon** (27–29 Nov 2026), from the Nairobi
 
 ## The problem
 
-In Kenya, a hospital bill a family can't pay can keep a patient on the ward or a body in the mortuary until someone clears it. Families turn to WhatsApp fundraisers. Donors can't see whether the money reached the hospital, fake fundraisers are common, and relatives abroad lose a large share of every transfer to fees.
+In Kenya, a hospital bill a family can't pay can keep a patient on the ward or a body in the mortuary until someone clears it. Families turn to WhatsApp fundraisers. Donors can't see whether the money reached the hospital, fake appeals circulate, and relatives abroad have no proof their money reached the ward.
 
 Full write-up: [docs/product/problem.md](docs/product/problem.md).
 

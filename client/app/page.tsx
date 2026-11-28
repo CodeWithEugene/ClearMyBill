@@ -84,7 +84,10 @@ export default function Home() {
             <p className="eyebrow">The harambee problem</p>
             <h2>Everyone gives. Nobody can <span className="hl">see</span> where it goes.</h2>
             <p className="lead mt-5">
-              When a bill is too big, Kenyans pull together. But a WhatsApp fundraiser runs on trust: the money lands in someone&apos;s M-Pesa, old and edited bills circulate, and relatives abroad lose a share of every transfer to fees.
+              When a bill is too big, Kenyans pull together. But a WhatsApp fundraiser runs on trust: the money lands in someone&apos;s M-Pesa, fake appeals with stolen photos circulate, and relatives abroad wait on transfers with no proof of where the money ends up.
+            </p>
+            <p className="mt-4 text-sm text-[#C9C5FF]">
+              Health problems are the shock Kenyan households report most (<a href="https://www.centralbank.go.ke/wp-content/uploads/2024/12/2024-FINACCESS-HOUSEHOLD-SURVEY-MAIN-REPORT.pdf" className="underline" rel="noopener">FinAccess 2024</a>). Some hospitals still hold bodies over unpaid bills, months after the High Court ruled it unconstitutional (<a href="https://www.standardmedia.co.ke/counties/article/2001551873/kin-grief-as-hospitals-defy-court-ban-on-detaining-bodies-over-bills" className="underline" rel="noopener">The Standard, 2026</a>).
             </p>
             <Link href="/how-it-works" className="btn btn-lime mt-8">How ClearMyBill fixes it</Link>
           </div>
