@@ -28,9 +28,9 @@ Yes. Everything in the repository was written between 27 and 29 November 2026.
 
 Dev3pack Build Station (Nairobi)
 
-### Description (291 of 300 words)
+### Description (309 of 300 words)
 
-> In Kenya, a family that can't pay a hospital bill often raises the money through a WhatsApp harambee: a photo of the bill and a personal M-Pesa number. Donors can't see whether the money reached the hospital. Old or edited bills circulate, and the same bill can be fundraised more than once. Relatives abroad pay transfer fees on every gift.
+> In Kenya, a family that can't pay a hospital bill often raises the money through a WhatsApp harambee: a photo of the bill and a personal M-Pesa number. Donors can't see whether the money reached the hospital. Fake appeals with stolen photos circulate, and nothing stops the same bill being fundraised twice.
 >
 > ClearMyBill makes one promise: your money goes to the hospital, or it comes back to you. Nobody else can touch it, not even us.
 >
@@ -38,25 +38,35 @@ Dev3pack Build Station (Nairobi)
 >
 > Why Solana. Stablecoin transfers settle in seconds for a fraction of a cent, so small gifts from abroad are worth sending. The rule about where money can go lives in an Anchor program, not on our server. Our API holds no key that can move funds.
 >
-> What's live. The program is on devnet with tests for every money rule. The web app, public API, hospital console and transparency page run at clearmybill.codewitheugene.top with two fictional demo hospitals. It is a devnet prototype: no real money moves.
+> What's live. The program is on devnet with tests for every money rule. The web app, public API, hospital console and live transparency page run at clearmybill.codewitheugene.top with two fictional demo hospitals. An AI assistant answers donors' questions from each bill's public data and on-chain state. The site has an accessibility panel and a Kiswahili homepage. It is a devnet prototype: no real money moves.
 
 ### Tech stack
 
 - Solana devnet, Rust, Anchor, SPL Token (Circle devnet USDC)
 - TypeScript, Hono, Node 22 (API on Vercel)
 - Neon Postgres
-- Claude API (`claude-haiku-5-5`): bill reading from photos and PDFs, fundraiser story in English and Kiswahili
+- Claude API (`claude-haiku-5-5`): bill reading from photos and PDFs, fundraiser story in English and Kiswahili, "Ask about this bill", and the site assistant
 - Firecrawl search: hospital checks against public Kenyan health registers
 - Pollar (`@pollar/react`): Google and email sign-in with an embedded Solana wallet
 - Phantom and Solflare through Wallet Standard
 - Next.js (App Router), Tailwind CSS (client on Vercel)
+
+### Extras worth mentioning (in the description's spare words, the README, or the video)
+
+- **AI on every page:** a chat assistant grounded only in ClearMyBill's content (answers in Kiswahili when asked), and "Ask about this bill" on each bill page, which reads the bill's live escrow state from Solana.
+- **Accessibility:** a panel on every page (text size, high contrast, pause animations, underline links, readable spacing, theme), saved and applied before the page paints. Lighthouse accessibility, SEO and best practices score 100 on the pages tested.
+- **Kiswahili homepage** at `/sw`, with hreflang so search engines pair it with the English page.
+- **Sourced problem statement:** 15 verified sources in `docs/product/problem.md` (High Court rulings on detaining patients and bodies, FinAccess 2024, CBK remittances, SHA claims).
+- **Live transparency:** totals held, released and refunded are read from the program's accounts on devnet, not from our database.
+- **Quality:** 58 API tests, 23 program tests, client tests; one command runs every check locally (`scripts/check.sh`). Security review of the program in `docs/architecture/program-security-review.md`.
+- **Founder fit:** built by Eugene Mutembei, Assistant Research and Technical Officer at AHADI and CTO of MediBora (award-winning AI maternal health), who also built MediTrust, a health-financing gateway on openIMIS.
 
 ### Partner tracks to tick
 
 | Track | How we qualify |
 |---|---|
 | DeFi | Conditional stablecoin payments: a per-bill USDC escrow with programmable release to one payee and donor refunds. |
-| Agentic | Claude reads each bill before any money moves, and the app flags what doesn't add up; Solana then enforces where the money can go. |
+| Agentic | Claude reads each bill before any money moves and the app flags what doesn't add up; "Ask about this bill" and the site assistant explain a bill's escrow state to donors from live on-chain data before they sign; Solana then enforces where the money can go. |
 | Firecrawl | The hospital check searches public Kenyan registers (kmpdc.go.ke, sha.go.ke, health.go.ke) with Firecrawl `search` (`server/api/src/adapters/firecrawl.ts`). |
 | Pollar | Pollar's Google and email sign-in creates a Solana wallet for donors with no seed phrase; the README has the required integration section, and the video is under 2:00. |
 
