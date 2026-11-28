@@ -28,7 +28,7 @@ Yes. Everything in the repository was written between 27 and 29 November 2026.
 
 Dev3pack Build Station (Nairobi)
 
-### Description (309 of 300 words)
+### Description (301 of 300 words)
 
 > In Kenya, a family that can't pay a hospital bill often raises the money through a WhatsApp harambee: a photo of the bill and a personal M-Pesa number. Donors can't see whether the money reached the hospital. Fake appeals with stolen photos circulate, and nothing stops the same bill being fundraised twice.
 >
@@ -38,7 +38,7 @@ Dev3pack Build Station (Nairobi)
 >
 > Why Solana. Stablecoin transfers settle in seconds for a fraction of a cent, so small gifts from abroad are worth sending. The rule about where money can go lives in an Anchor program, not on our server. Our API holds no key that can move funds.
 >
-> What's live. The program is on devnet with tests for every money rule. The web app, public API, hospital console and live transparency page run at clearmybill.codewitheugene.top with two fictional demo hospitals. An AI assistant answers donors' questions from each bill's public data and on-chain state. The site has an accessibility panel and a Kiswahili homepage. It is a devnet prototype: no real money moves.
+> What's live. The program is on devnet with tests for every money rule. The web app, public API, hospital console and live transparency page run at clearmybill.codewitheugene.top with two fictional demo hospitals. An AI assistant answers donors' questions from each bill's live escrow state, in English or Kiswahili. It is a devnet prototype: no real money moves.
 
 ### Tech stack
 
