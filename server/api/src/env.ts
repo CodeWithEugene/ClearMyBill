@@ -1,4 +1,4 @@
-import { createApp } from "./app.js";
+import { createApp } from "./create-app.js";
 import { claudeBillReader, claudeStoryWriter } from "./adapters/claude.js";
 import { firecrawlRegisters } from "./adapters/firecrawl.js";
 import { memoryStore } from "./adapters/memory.js";

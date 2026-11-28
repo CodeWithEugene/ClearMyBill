@@ -1,6 +1,6 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import bs58 from "bs58";
-import { createApp, type Deps } from "../src/app.js";
+import { createApp, type Deps } from "../src/create-app.js";
 import { memoryStore } from "../src/adapters/memory.js";
 import type { BillReading } from "../src/domain/checks.js";
 
