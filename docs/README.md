@@ -11,6 +11,7 @@ Everything about ClearMyBill that isn't code lives here. Each document covers on
 | See how the pieces fit | [architecture/README.md](architecture/README.md) |
 | Know what to build next | [build-plan.md](build-plan.md) |
 | Check the hackathon rules | [hackathon/README.md](hackathon/README.md) |
+| Use the colours, type and logo | [branding/README.md](branding/README.md) |
 
 ## Structure
 
@@ -19,6 +20,12 @@ docs/
 ├── README.md                     this index
 ├── decisions.md                  why we chose what we chose (short decision records)
 ├── build-plan.md                 hour-by-hour plan to the deadline, with cut lines
+├── branding/
+│   ├── README.md                 colours, contrast, theme tokens, type, logo rules, favicons
+│   ├── logo/                     animated 3D logo (HTML), exported animations, PNG and SVG files
+│   ├── favicons/                 favicon.ico/svg, Apple and Android icons, web manifest
+│   ├── fonts/                    Plus Jakarta Sans (OFL)
+│   └── tools/                    scripts that generate every logo file
 ├── product/
 │   ├── problem.md                who we serve and what goes wrong today
 │   ├── solution.md               personas, journeys, scope, what's out, business model

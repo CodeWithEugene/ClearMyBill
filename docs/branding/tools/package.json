@@ -1,0 +1,11 @@
+{
+  "name": "clearmybill-brand-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 -I build_logo.py && node render.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57.0"
+  }
+}
