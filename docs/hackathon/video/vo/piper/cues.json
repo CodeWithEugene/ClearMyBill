@@ -1,0 +1,202 @@
+{
+ "s1": {
+  "duration": 7.581,
+  "cues": [
+   {
+    "text": "When a Kenyan family can't pay a hospital bill,",
+    "start": 0.0,
+    "end": 2.68
+   },
+   {
+    "text": "they share a photo and an M-Pesa number.",
+    "start": 2.68,
+    "end": 5.08
+   },
+   {
+    "text": "Donors just have to hope the money reaches the hospital.",
+    "start": 5.08,
+    "end": 7.36
+   }
+  ],
+  "heard": "When a Kenyan family can't pay a hospital bill, they share a photo and an M -pesa number. Donors just have to hope the money reaches the hospital."
+ },
+ "s2": {
+  "duration": 10.088,
+  "cues": [
+   {
+    "text": "On ClearMyBill, the family snaps the bill.",
+    "start": 0.0,
+    "end": 3.02
+   },
+   {
+    "text": "Claude reads it, and the app flags anything that doesn't add up.",
+    "start": 3.02,
+    "end": 6.64
+   },
+   {
+    "text": "Here, the line items don't match the total, so the family fixes it.",
+    "start": 6.64,
+    "end": 10.0
+   }
+  ],
+  "heard": "On Clear My Bill, the family snaps the bill, Plawd reads it, and the app flags anything that doesn't add up. Here, the line items don't match the total, so the family fixes it."
+ },
+ "s3": {
+  "duration": 7.778,
+  "cues": [
+   {
+    "text": "Then the app checks the hospital against our on-chain registry.",
+    "start": 0.0,
+    "end": 3.64
+   },
+   {
+    "text": "Only verified hospitals, each with one payout account, can receive a bill.",
+    "start": 3.64,
+    "end": 7.62
+   }
+  ],
+  "heard": "Then the app checks the hospital against our on -chain registry. Only verified hospitals, each with one payout account, can receive a bill."
+ },
+ "s4": {
+  "duration": 6.64,
+  "cues": [
+   {
+    "text": "They sign one transaction.",
+    "start": 0.0,
+    "end": 1.56
+   },
+   {
+    "text": "That opens an escrow, tied to this exact invoice.",
+    "start": 1.56,
+    "end": 4.74
+   },
+   {
+    "text": "The same bill can't be listed twice.",
+    "start": 4.74,
+    "end": 6.36
+   }
+  ],
+  "heard": "They sign one transaction. That opens an escrow tied to this exact invoice. The same bill can't be listed twice."
+ },
+ "s5": {
+  "duration": 7.894,
+  "cues": [
+   {
+    "text": "Anyone with the link can give.",
+    "start": 0.0,
+    "end": 1.52
+   },
+   {
+    "text": "A relative abroad sends USDC.",
+    "start": 1.52,
+    "end": 4.16
+   },
+   {
+    "text": "It arrives in seconds, and the gift shows up here,",
+    "start": 4.16,
+    "end": 6.72
+   },
+   {
+    "text": "with a link to the chain.",
+    "start": 6.72,
+    "end": 7.76
+   }
+  ],
+  "heard": "Anyone with the link can give, a relative abroad sends USDC, it arrives in seconds and the gift shows up here with a link to the chain."
+ },
+ "s6": {
+  "duration": 7.0,
+  "cues": [
+   {
+    "text": "The hospital's finance office checks the invoice, confirms it, and releases what's been raised.",
+    "start": 0.0,
+    "end": 4.98
+   },
+   {
+    "text": "Only the hospital's wallet can do this.",
+    "start": 4.98,
+    "end": 6.78
+   }
+  ],
+  "heard": "The hospital's finance office checks the invoice, confirms it and releases what's been raised. Only the hospital's wallet can do this."
+ },
+ "s7": {
+  "duration": 6.745,
+  "cues": [
+   {
+    "text": "On Solana Explorer, you can see the money move",
+    "start": 0.0,
+    "end": 2.58
+   },
+   {
+    "text": "from the bill's escrow straight into the hospital's payout account.",
+    "start": 2.58,
+    "end": 5.9
+   },
+   {
+    "text": "Nowhere else.",
+    "start": 5.9,
+    "end": 6.52
+   }
+  ],
+  "heard": "On Solana Explorer, you can see the money move from the bills escrow straight into the hospital's payout account, nowhere else."
+ },
+ "s8": {
+  "duration": 5.48,
+  "cues": [
+   {
+    "text": "The transparency page reads every bill and hospital from the program,",
+    "start": 0.0,
+    "end": 4.04
+   },
+   {
+    "text": "so anyone can audit it.",
+    "start": 4.04,
+    "end": 5.4
+   }
+  ],
+  "heard": "The transparency page reads every bill and hospital from the program, so anyone can audit it."
+ },
+ "s9": {
+  "duration": 5.817,
+  "cues": [
+   {
+    "text": "Built in Nairobi by Eugene Mutembei,",
+    "start": 0.0,
+    "end": 2.2
+   },
+   {
+    "text": "a health data engineer at AHADI and CTO of MediBora.",
+    "start": 2.2,
+    "end": 5.7
+   }
+  ],
+  "heard": "Built in Nairobi by Eugene Mutembe, a health data engineer at Ahadi and CTO of Medibora."
+ },
+ "s10": {
+  "duration": 7.452,
+  "cues": [
+   {
+    "text": "Your money goes to the hospital, or it comes back to you.",
+    "start": 0.0,
+    "end": 3.0
+   },
+   {
+    "text": "Nobody else can touch it.",
+    "start": 3.0,
+    "end": 4.58
+   },
+   {
+    "text": "Not even us.",
+    "start": 4.58,
+    "end": 5.9
+   },
+   {
+    "text": "ClearMyBill, on Solana.",
+    "start": 5.9,
+    "end": 7.32
+   }
+  ],
+  "heard": "Your money goes to the hospital or it comes back to you. Nobody else can touch it, not even us. Clear my bill on Solana."
+ }
+}

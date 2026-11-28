@@ -1,6 +1,9 @@
-"""Voice-over with OpenMontage tools: Piper (en_US-ryan-high) per line, faster-whisper word timings (small model),
-then caption cues (<= 11 words, two lines, split at punctuation) mapped onto the display text. Writes vo/<id>.wav and vo/cues.json."""
-import difflib, json, re, subprocess, sys
+"""Voice-over per line, then caption cues mapped onto the display text. Writes vo/<id>.wav and vo/cues.json.
+Default: Piper (en_US-ryan-high) through OpenMontage's tool, word timings from faster-whisper (small model).
+--edge: Microsoft's en-KE-ChilembaNeural via edge-tts (a cloud service), word timings from its WordBoundary events.
+  Lines marked "personal" (the founder credit names a real person) are sent only with --send-name.
+Usage: python3 scripts/build_vo.py [--edge [--send-name]] [--cues-only] [s1 s2 ...]"""
+import asyncio, difflib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, "/Users/eugenius/Tools/OpenMontage")
 from tools.audio.piper_tts import PiperTTS
@@ -22,6 +25,25 @@ lines = json.load(open(VO / "lines.json"))
 args = sys.argv[1:]
 cues_only = "--cues-only" in args  # re-cut captions from the existing wavs without re-synthesising
 only = set(a for a in args if not a.startswith("--"))
+edge, send_name = "--edge" in args, "--send-name" in args
+EDGE_VOICE, EDGE_RATE = "en-KE-ChilembaNeural", "+0%"
+
+def edge_say(text, wav):
+    """edge-tts to wav; returns word timings from the service's WordBoundary events (offsets in 100 ns)."""
+    import edge_tts
+    async def go():
+        words, mp3 = [], tempfile.NamedTemporaryFile(suffix=".mp3", delete=False).name
+        with open(mp3, "wb") as f:
+            async for ch in edge_tts.Communicate(text, EDGE_VOICE, rate=EDGE_RATE, boundary="WordBoundary").stream():
+                if ch["type"] == "audio": f.write(ch["data"])
+                elif ch["type"] == "WordBoundary":
+                    words.append({"word": ch["text"], "start": ch["offset"] / 1e7, "end": (ch["offset"] + ch["duration"]) / 1e7})
+        return words, mp3
+    words, mp3 = asyncio.run(go())
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ar", "24000", "-ac", "1", str(wav)], check=True)
+    (VO / "edge-words").mkdir(exist_ok=True)
+    json.dump(words, open(VO / "edge-words" / (Path(wav).stem + ".json"), "w"), indent=1)
+    return words
 
 def chunks(text):
     """Sentences as cues; a sentence over 14 words splits at the comma nearest its middle (else the middle word)."""
@@ -42,11 +64,18 @@ result = json.load(open(VO / "cues.json")) if (VO / "cues.json").exists() else {
 for l in lines:
     if only and l["id"] not in only: continue
     wav = VO / f"{l['id']}.wav"
-    if not cues_only:
+    if edge and l.get("personal") and not send_name:
+        print(l["id"], "skipped: names a person; pass --send-name once the user has agreed to send it to Microsoft")
+        continue
+    ww = None
+    if edge:
+        text = l["show"].replace(" | ", " ").replace("ClearMyBill", "Clear My Bill")
+        ww = json.load(open(VO / "edge-words" / f"{l['id']}.json")) if cues_only else edge_say(text, wav)
+    elif not cues_only:
         r = PiperTTS().execute({"text": l["say"], "model": MODEL, "length_scale": l.get("length_scale", 1.0), "sentence_silence": 0.22, "output_path": str(wav)})
         assert r.success, r.error
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)], capture_output=True, text=True).stdout)
-    ww = words_of(wav)
+    ww = ww or words_of(wav)
     shown = chunks(l["show"])
     # Align the display words to the heard words (difflib), interpolating where they differ (USDC, ClearMyBill...).
     norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())

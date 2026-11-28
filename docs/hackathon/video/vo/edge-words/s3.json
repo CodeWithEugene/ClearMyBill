@@ -1,0 +1,112 @@
+[
+ {
+  "word": "Then",
+  "start": 0.1,
+  "end": 0.35
+ },
+ {
+  "word": "the",
+  "start": 0.4125,
+  "end": 0.475
+ },
+ {
+  "word": "app",
+  "start": 0.5625,
+  "end": 0.7125
+ },
+ {
+  "word": "checks",
+  "start": 0.7875,
+  "end": 1.025
+ },
+ {
+  "word": "the",
+  "start": 1.0875,
+  "end": 1.1625
+ },
+ {
+  "word": "hospital",
+  "start": 1.2,
+  "end": 1.675
+ },
+ {
+  "word": "against",
+  "start": 1.675,
+  "end": 2.075
+ },
+ {
+  "word": "our",
+  "start": 2.125,
+  "end": 2.3125
+ },
+ {
+  "word": "on-chain",
+  "start": 2.4,
+  "end": 2.7625
+ },
+ {
+  "word": "registry",
+  "start": 2.825,
+  "end": 3.3
+ },
+ {
+  "word": "Only",
+  "start": 4.25,
+  "end": 4.5
+ },
+ {
+  "word": "verified",
+  "start": 4.525,
+  "end": 4.9625
+ },
+ {
+  "word": "hospitals",
+  "start": 4.9875,
+  "end": 5.6375
+ },
+ {
+  "word": "each",
+  "start": 5.9125,
+  "end": 6.0625
+ },
+ {
+  "word": "with",
+  "start": 6.125,
+  "end": 6.25
+ },
+ {
+  "word": "one",
+  "start": 6.275,
+  "end": 6.4375
+ },
+ {
+  "word": "payout",
+  "start": 6.525,
+  "end": 6.775
+ },
+ {
+  "word": "account",
+  "start": 6.775,
+  "end": 7.175
+ },
+ {
+  "word": "can",
+  "start": 7.4375,
+  "end": 7.6
+ },
+ {
+  "word": "receive",
+  "start": 7.625,
+  "end": 7.9375
+ },
+ {
+  "word": "a",
+  "start": 7.9375,
+  "end": 8.0
+ },
+ {
+  "word": "bill",
+  "start": 8.075,
+  "end": 8.275
+ }
+]

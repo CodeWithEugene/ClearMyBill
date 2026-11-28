@@ -1,0 +1,137 @@
+[
+ {
+  "word": "When",
+  "start": 0.1,
+  "end": 0.3125
+ },
+ {
+  "word": "a",
+  "start": 0.3125,
+  "end": 0.3875
+ },
+ {
+  "word": "Kenyan",
+  "start": 0.4625,
+  "end": 0.7375
+ },
+ {
+  "word": "family",
+  "start": 0.7625,
+  "end": 1.1125
+ },
+ {
+  "word": "can't",
+  "start": 1.2,
+  "end": 1.3875
+ },
+ {
+  "word": "pay",
+  "start": 1.4625,
+  "end": 1.575
+ },
+ {
+  "word": "a",
+  "start": 1.575,
+  "end": 1.65
+ },
+ {
+  "word": "hospital",
+  "start": 1.675,
+  "end": 2.1125
+ },
+ {
+  "word": "bill",
+  "start": 2.2,
+  "end": 2.375
+ },
+ {
+  "word": "they",
+  "start": 2.6375,
+  "end": 2.725
+ },
+ {
+  "word": "share",
+  "start": 2.7375,
+  "end": 2.9875
+ },
+ {
+  "word": "a",
+  "start": 3.0375,
+  "end": 3.1125
+ },
+ {
+  "word": "photo",
+  "start": 3.125,
+  "end": 3.45
+ },
+ {
+  "word": "and",
+  "start": 3.5375,
+  "end": 3.65
+ },
+ {
+  "word": "an",
+  "start": 3.65,
+  "end": 3.775
+ },
+ {
+  "word": "M-Pesa",
+  "start": 3.7875,
+  "end": 4.1875
+ },
+ {
+  "word": "number",
+  "start": 4.2125,
+  "end": 4.5125
+ },
+ {
+  "word": "Donors",
+  "start": 5.425,
+  "end": 5.8375
+ },
+ {
+  "word": "just",
+  "start": 5.8875,
+  "end": 6.1375
+ },
+ {
+  "word": "have",
+  "start": 6.1375,
+  "end": 6.3
+ },
+ {
+  "word": "to",
+  "start": 6.375,
+  "end": 6.45
+ },
+ {
+  "word": "hope",
+  "start": 6.4625,
+  "end": 6.6625
+ },
+ {
+  "word": "the",
+  "start": 6.725,
+  "end": 6.775
+ },
+ {
+  "word": "money",
+  "start": 6.8,
+  "end": 7.0375
+ },
+ {
+  "word": "reaches",
+  "start": 7.075,
+  "end": 7.425
+ },
+ {
+  "word": "the",
+  "start": 7.4625,
+  "end": 7.525
+ },
+ {
+  "word": "hospital",
+  "start": 7.5625,
+  "end": 8.1
+ }
+]

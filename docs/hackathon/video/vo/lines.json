@@ -43,7 +43,8 @@
   "id": "s9",
   "say": "Built in Nairobi by Eugene Mu-tembay, a health data engineer at Aha-dee, and C T O of Medi-Bora.",
   "show": "Built in Nairobi by Eugene Mutembei, a health data engineer at AHADI and CTO of MediBora.",
-  "length_scale": 0.86
+  "length_scale": 0.86,
+  "personal": true
  },
  {
   "id": "s10",

@@ -1,0 +1,102 @@
+[
+ {
+  "word": "They",
+  "start": 0.1,
+  "end": 0.3125
+ },
+ {
+  "word": "sign",
+  "start": 0.3625,
+  "end": 0.5875
+ },
+ {
+  "word": "one",
+  "start": 0.6375,
+  "end": 0.7875
+ },
+ {
+  "word": "transaction",
+  "start": 0.85,
+  "end": 1.5125
+ },
+ {
+  "word": "That",
+  "start": 2.4375,
+  "end": 2.6875
+ },
+ {
+  "word": "opens",
+  "start": 2.75,
+  "end": 3.1125
+ },
+ {
+  "word": "an",
+  "start": 3.1125,
+  "end": 3.225
+ },
+ {
+  "word": "escrow",
+  "start": 3.2875,
+  "end": 3.675
+ },
+ {
+  "word": "tied",
+  "start": 3.8625,
+  "end": 4.0875
+ },
+ {
+  "word": "to",
+  "start": 4.1,
+  "end": 4.175
+ },
+ {
+  "word": "this",
+  "start": 4.225,
+  "end": 4.4125
+ },
+ {
+  "word": "exact",
+  "start": 4.4125,
+  "end": 4.8
+ },
+ {
+  "word": "invoice",
+  "start": 4.8375,
+  "end": 5.375
+ },
+ {
+  "word": "The",
+  "start": 6.3625,
+  "end": 6.5125
+ },
+ {
+  "word": "same",
+  "start": 6.5875,
+  "end": 6.75
+ },
+ {
+  "word": "bill",
+  "start": 6.825,
+  "end": 6.95
+ },
+ {
+  "word": "can't",
+  "start": 7.0375,
+  "end": 7.25
+ },
+ {
+  "word": "be",
+  "start": 7.325,
+  "end": 7.3875
+ },
+ {
+  "word": "listed",
+  "start": 7.4,
+  "end": 7.7625
+ },
+ {
+  "word": "twice",
+  "start": 7.8125,
+  "end": 8.2375
+ }
+]

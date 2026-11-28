@@ -1,0 +1,127 @@
+[
+ {
+  "word": "Your",
+  "start": 0.1,
+  "end": 0.275
+ },
+ {
+  "word": "money",
+  "start": 0.3,
+  "end": 0.5125
+ },
+ {
+  "word": "goes",
+  "start": 0.575,
+  "end": 0.7625
+ },
+ {
+  "word": "to",
+  "start": 0.825,
+  "end": 0.9
+ },
+ {
+  "word": "the",
+  "start": 0.9375,
+  "end": 1.0
+ },
+ {
+  "word": "hospital",
+  "start": 1.025,
+  "end": 1.5875
+ },
+ {
+  "word": "or",
+  "start": 1.8,
+  "end": 1.925
+ },
+ {
+  "word": "it",
+  "start": 1.9375,
+  "end": 2.0375
+ },
+ {
+  "word": "comes",
+  "start": 2.1,
+  "end": 2.3375
+ },
+ {
+  "word": "back",
+  "start": 2.425,
+  "end": 2.5625
+ },
+ {
+  "word": "to",
+  "start": 2.65,
+  "end": 2.7375
+ },
+ {
+  "word": "you",
+  "start": 2.775,
+  "end": 2.8875
+ },
+ {
+  "word": "Nobody",
+  "start": 3.875,
+  "end": 4.35
+ },
+ {
+  "word": "else",
+  "start": 4.45,
+  "end": 4.6875
+ },
+ {
+  "word": "can",
+  "start": 4.75,
+  "end": 4.9375
+ },
+ {
+  "word": "touch",
+  "start": 4.975,
+  "end": 5.225
+ },
+ {
+  "word": "it",
+  "start": 5.2375,
+  "end": 5.3375
+ },
+ {
+  "word": "Not",
+  "start": 6.4,
+  "end": 6.6875
+ },
+ {
+  "word": "even",
+  "start": 6.75,
+  "end": 7.0125
+ },
+ {
+  "word": "us",
+  "start": 7.025,
+  "end": 7.375
+ },
+ {
+  "word": "Clear",
+  "start": 8.3375,
+  "end": 8.6
+ },
+ {
+  "word": "My",
+  "start": 8.625,
+  "end": 8.75
+ },
+ {
+  "word": "Bill",
+  "start": 8.8375,
+  "end": 9.0375
+ },
+ {
+  "word": "on",
+  "start": 9.2125,
+  "end": 9.35
+ },
+ {
+  "word": "Solana",
+  "start": 9.375,
+  "end": 9.85
+ }
+]

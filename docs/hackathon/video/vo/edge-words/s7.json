@@ -1,0 +1,107 @@
+[
+ {
+  "word": "On",
+  "start": 0.1,
+  "end": 0.275
+ },
+ {
+  "word": "Solana",
+  "start": 0.3,
+  "end": 0.6625
+ },
+ {
+  "word": "Explorer",
+  "start": 0.7,
+  "end": 1.2375
+ },
+ {
+  "word": "you",
+  "start": 1.4,
+  "end": 1.5
+ },
+ {
+  "word": "can",
+  "start": 1.5625,
+  "end": 1.7
+ },
+ {
+  "word": "see",
+  "start": 1.7375,
+  "end": 1.8875
+ },
+ {
+  "word": "the",
+  "start": 1.95,
+  "end": 2.0125
+ },
+ {
+  "word": "money",
+  "start": 2.0375,
+  "end": 2.25
+ },
+ {
+  "word": "move",
+  "start": 2.275,
+  "end": 2.4375
+ },
+ {
+  "word": "from",
+  "start": 2.45,
+  "end": 2.625
+ },
+ {
+  "word": "the",
+  "start": 2.6875,
+  "end": 2.75
+ },
+ {
+  "word": "bill's",
+  "start": 2.8125,
+  "end": 3.05
+ },
+ {
+  "word": "escrow",
+  "start": 3.1125,
+  "end": 3.475
+ },
+ {
+  "word": "straight",
+  "start": 3.5125,
+  "end": 3.825
+ },
+ {
+  "word": "into",
+  "start": 3.875,
+  "end": 4.1125
+ },
+ {
+  "word": "the",
+  "start": 4.15,
+  "end": 4.2125
+ },
+ {
+  "word": "hospital's",
+  "start": 4.2375,
+  "end": 4.75
+ },
+ {
+  "word": "payout",
+  "start": 4.825,
+  "end": 5.0625
+ },
+ {
+  "word": "account",
+  "start": 5.0625,
+  "end": 5.45
+ },
+ {
+  "word": "Nowhere",
+  "start": 6.4375,
+  "end": 6.85
+ },
+ {
+  "word": "else",
+  "start": 6.9375,
+  "end": 7.3625
+ }
+]

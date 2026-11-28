@@ -1,0 +1,82 @@
+[
+ {
+  "word": "The",
+  "start": 0.1,
+  "end": 0.25
+ },
+ {
+  "word": "transparency",
+  "start": 0.3125,
+  "end": 0.95
+ },
+ {
+  "word": "page",
+  "start": 1.0375,
+  "end": 1.2125
+ },
+ {
+  "word": "reads",
+  "start": 1.275,
+  "end": 1.525
+ },
+ {
+  "word": "every",
+  "start": 1.575,
+  "end": 1.7875
+ },
+ {
+  "word": "bill",
+  "start": 1.875,
+  "end": 2.025
+ },
+ {
+  "word": "and",
+  "start": 2.025,
+  "end": 2.1375
+ },
+ {
+  "word": "hospital",
+  "start": 2.15,
+  "end": 2.6375
+ },
+ {
+  "word": "from",
+  "start": 2.65,
+  "end": 2.8375
+ },
+ {
+  "word": "the",
+  "start": 2.8875,
+  "end": 2.925
+ },
+ {
+  "word": "program",
+  "start": 3.0125,
+  "end": 3.425
+ },
+ {
+  "word": "so",
+  "start": 3.625,
+  "end": 3.8125
+ },
+ {
+  "word": "anyone",
+  "start": 3.8875,
+  "end": 4.2125
+ },
+ {
+  "word": "can",
+  "start": 4.2875,
+  "end": 4.45
+ },
+ {
+  "word": "audit",
+  "start": 4.45,
+  "end": 4.725
+ },
+ {
+  "word": "it",
+  "start": 4.75,
+  "end": 4.875
+ }
+]

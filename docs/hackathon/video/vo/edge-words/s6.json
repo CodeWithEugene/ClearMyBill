@@ -1,0 +1,107 @@
+[
+ {
+  "word": "The",
+  "start": 0.1,
+  "end": 0.25
+ },
+ {
+  "word": "hospital's",
+  "start": 0.2875,
+  "end": 0.825
+ },
+ {
+  "word": "finance",
+  "start": 0.8375,
+  "end": 1.2375
+ },
+ {
+  "word": "office",
+  "start": 1.2875,
+  "end": 1.55
+ },
+ {
+  "word": "checks",
+  "start": 1.6125,
+  "end": 1.825
+ },
+ {
+  "word": "the",
+  "start": 1.9,
+  "end": 1.9375
+ },
+ {
+  "word": "invoice",
+  "start": 2.0375,
+  "end": 2.525
+ },
+ {
+  "word": "confirms",
+  "start": 2.725,
+  "end": 3.225
+ },
+ {
+  "word": "it",
+  "start": 3.2875,
+  "end": 3.425
+ },
+ {
+  "word": "and",
+  "start": 3.65,
+  "end": 3.8
+ },
+ {
+  "word": "releases",
+  "start": 3.8125,
+  "end": 4.275
+ },
+ {
+  "word": "what's",
+  "start": 4.3125,
+  "end": 4.5375
+ },
+ {
+  "word": "been",
+  "start": 4.6125,
+  "end": 4.75
+ },
+ {
+  "word": "raised",
+  "start": 4.775,
+  "end": 5.0875
+ },
+ {
+  "word": "Only",
+  "start": 6.05,
+  "end": 6.2875
+ },
+ {
+  "word": "the",
+  "start": 6.3375,
+  "end": 6.4125
+ },
+ {
+  "word": "hospital's",
+  "start": 6.45,
+  "end": 6.975
+ },
+ {
+  "word": "wallet",
+  "start": 7.0125,
+  "end": 7.2625
+ },
+ {
+  "word": "can",
+  "start": 7.325,
+  "end": 7.45
+ },
+ {
+  "word": "do",
+  "start": 7.55,
+  "end": 7.6625
+ },
+ {
+  "word": "this",
+  "start": 7.725,
+  "end": 8.05
+ }
+]

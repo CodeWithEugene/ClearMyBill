@@ -109,143 +109,143 @@ window.EDIT = {
  "captions": [
   {
    "text": "When a Kenyan family can't pay a hospital bill,",
-   "start": 2.75,
-   "end": 5.43
+   "start": 2.85,
+   "end": 5.388
   },
   {
    "text": "they share a photo and an M-Pesa number.",
-   "start": 5.43,
-   "end": 7.83
+   "start": 5.388,
+   "end": 8.175
   },
   {
    "text": "Donors just have to hope the money reaches the hospital.",
-   "start": 7.83,
-   "end": 10.81
+   "start": 8.175,
+   "end": 11.55
   },
   {
    "text": "On ClearMyBill, the family snaps the bill.",
-   "start": 11.95,
-   "end": 14.97
+   "start": 12.05,
+   "end": 15.325
   },
   {
    "text": "Claude reads it, and the app flags anything that doesn't add up.",
-   "start": 14.97,
-   "end": 18.59
+   "start": 15.325,
+   "end": 19.588
   },
   {
    "text": "Here, the line items don't match the total, so the family fixes it.",
-   "start": 18.59,
-   "end": 22.65
+   "start": 19.588,
+   "end": 23.975
   },
   {
    "text": "Then the app checks the hospital against our on-chain registry.",
-   "start": 25.233,
-   "end": 28.873
+   "start": 25.333,
+   "end": 29.483
   },
   {
    "text": "Only verified hospitals, each with one payout account, can receive a bill.",
-   "start": 28.873,
-   "end": 33.553
+   "start": 29.483,
+   "end": 34.208
   },
   {
    "text": "They sign one transaction.",
-   "start": 36.433,
-   "end": 37.993
+   "start": 36.533,
+   "end": 38.871
   },
   {
    "text": "That opens an escrow, tied to this exact invoice.",
-   "start": 37.993,
-   "end": 41.173
+   "start": 38.871,
+   "end": 42.795
   },
   {
    "text": "The same bill can't be listed twice.",
-   "start": 41.173,
-   "end": 43.493
+   "start": 42.795,
+   "end": 45.371
   },
   {
    "text": "Anyone with the link can give.",
-   "start": 46.033,
-   "end": 47.553
+   "start": 46.133,
+   "end": 48.571
   },
   {
    "text": "A relative abroad sends USDC.",
-   "start": 47.553,
-   "end": 50.193
+   "start": 48.571,
+   "end": 51.533
   },
   {
    "text": "It arrives in seconds, and the gift shows up here,",
-   "start": 50.193,
-   "end": 52.753
+   "start": 51.533,
+   "end": 54.345
   },
   {
    "text": "with a link to the chain.",
-   "start": 52.753,
-   "end": 54.493
+   "start": 54.345,
+   "end": 56.12
   },
   {
    "text": "The hospital's finance office checks the invoice, confirms it, and releases what's been raised.",
-   "start": 62.966,
-   "end": 67.946
+   "start": 63.066,
+   "end": 69.016
   },
   {
    "text": "Only the hospital's wallet can do this.",
-   "start": 67.946,
-   "end": 70.446
+   "start": 69.016,
+   "end": 71.716
   },
   {
    "text": "On Solana Explorer, you can see the money move",
-   "start": 82.166,
-   "end": 84.746
+   "start": 82.266,
+   "end": 84.616
   },
   {
    "text": "from the bill's escrow straight into the hospital's payout account.",
-   "start": 84.746,
-   "end": 88.066
+   "start": 84.616,
+   "end": 88.604
   },
   {
    "text": "Nowhere else.",
-   "start": 88.066,
-   "end": 89.386
+   "start": 88.604,
+   "end": 90.228
   },
   {
    "text": "The transparency page reads every bill and hospital from the program,",
-   "start": 93.433,
-   "end": 97.473
+   "start": 93.533,
+   "end": 97.058
   },
   {
    "text": "so anyone can audit it.",
-   "start": 97.473,
-   "end": 99.533
+   "start": 97.058,
+   "end": 99.008
   },
   {
    "text": "Built in Nairobi by Eugene Mutembei,",
-   "start": 99.666,
-   "end": 101.866
+   "start": 99.766,
+   "end": 102.016
   },
   {
    "text": "a health data engineer at AHADI and CTO of MediBora.",
-   "start": 101.866,
-   "end": 105.866
+   "start": 102.016,
+   "end": 105.841
   },
   {
    "text": "Your money goes to the hospital, or it comes back to you.",
-   "start": 105.866,
-   "end": 108.866
+   "start": 105.966,
+   "end": 109.741
   },
   {
    "text": "Nobody else can touch it.",
-   "start": 108.866,
-   "end": 110.446
+   "start": 109.741,
+   "end": 112.266
   },
   {
    "text": "Not even us.",
-   "start": 110.446,
-   "end": 111.766
+   "start": 112.266,
+   "end": 114.491
   },
   {
    "text": "ClearMyBill, on Solana.",
-   "start": 111.766,
-   "end": 113.886
+   "start": 114.491,
+   "end": 116.416
   }
  ]
 };
