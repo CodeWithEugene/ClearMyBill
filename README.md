@@ -15,7 +15,7 @@ Built for the **Dev3pack Global Hackathon** (27–29 Nov 2026), from the Nairobi
 
 **Status:** design complete, build in progress. Everything in this repository was written during the hackathon.
 
-[Website](https://clearmybill.codewitheugene.top) · [Docs](docs/README.md) · [Brand](docs/branding/README.md)
+[Website](https://clearmybill.codewitheugene.top) · [Demo video](https://youtu.be/OHufyuUgaT0) · [Docs](docs/README.md) · [Brand](docs/branding/README.md)
 
 </div>
 
@@ -68,7 +68,7 @@ docs/     product, architecture, AI, security, build plan and hackathon docs
 | Web app | https://clearmybill.codewitheugene.top |
 | API | https://clearmybill.codewitheugene.top/api (public read-only routes under `/api/v1`) |
 | Demo hospitals (devnet) | Uhai Community Hospital `7aCMZgZKn36Q81zqT5xKNS3RL4NpjraG4qsBU62dDZmk`, Baraka Mission Hospital `5A4n8QafMG9F7SD2LRoWh6fqNovACrnTuRg5ffaneyWE` (fictional) |
-| Demo video | `TBD` (under 2 minutes) |
+| Demo video | https://youtu.be/OHufyuUgaT0 (1:54) |
 
 ## For judges: try it in three minutes
 

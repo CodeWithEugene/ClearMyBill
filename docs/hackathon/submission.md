@@ -40,6 +40,18 @@ Dev3pack Build Station (Nairobi)
 >
 > What's live. The program is on devnet with tests for every money rule. The web app, public API, hospital console and live transparency page run at clearmybill.codewitheugene.top with two demo hospitals. An AI assistant answers donors' questions from each bill's live escrow state, in English or Kiswahili. It's a devnet prototype: no real money moves.
 
+### Demo video link
+
+https://youtu.be/OHufyuUgaT0 (1:54, under the 2:00 limit)
+
+### Live demo link
+
+https://clearmybill.codewitheugene.top
+
+### Repository
+
+https://github.com/CodeWithEugene/ClearMyBill
+
 ### Tech stack
 
 - Solana devnet, Rust, Anchor, SPL Token (Circle devnet USDC)
