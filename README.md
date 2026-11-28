@@ -112,6 +112,10 @@ cd server && npm ci && anchor build && npm test        # Anchor program in LiteS
 
 Main Solana track, Kenya local track, Best DeFi App, Best Agentic App, Firecrawl, Pollar. How we meet each track's rules: [docs/hackathon/tracks.md](docs/hackathon/tracks.md).
 
+## Team
+
+**Eugene Mutembei** (Nairobi), founder. Assistant Research and Technical Officer at [AHADI](https://www.appliedhealthanalytics.org/our-team) (Applied Health Analytics for Delivery and Innovation), CTO of MediBora (AI maternal health, winner of the U.S.–Kenya Stars of Innovation AI Challenge), and builder of MediTrust, a healthcare financing gateway on openIMIS. [LinkedIn](https://www.linkedin.com/in/eugene-mutembei/) · [GitHub](https://github.com/CodeWithEugene)
+
 ## Built before vs during the hackathon
 
 Everything in this repository was built during the hackathon (27–29 Nov 2026). Third-party libraries and templates are listed in each package's `package.json` and `Cargo.toml`.
